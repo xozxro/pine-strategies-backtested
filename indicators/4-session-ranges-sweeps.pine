@@ -1,0 +1,143 @@
+// This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+//@version=6
+indicator("Session Ranges with Sweep Stats (Asia, London, New York)", "Session Sweeps", overlay = true, max_boxes_count = 500, max_lines_count = 500, max_labels_count = 500)
+
+// ---------- Inputs ----------
+tz        = input.string("America/New_York", "Session time zone", tooltip = "IANA name. Session times below are read in this zone.")
+asiaOn    = input.bool(true, "Asia", inline = "a", group = "Sessions")
+asiaSess  = input.session("2000-0300", "", inline = "a", group = "Sessions")
+asiaCol   = input.color(color.new(color.purple, 0), "", inline = "a", group = "Sessions")
+lonOn     = input.bool(true, "London", inline = "l", group = "Sessions")
+lonSess   = input.session("0300-0830", "", inline = "l", group = "Sessions")
+lonCol    = input.color(color.new(color.blue, 0), "", inline = "l", group = "Sessions")
+nyOn      = input.bool(true, "New York", inline = "n", group = "Sessions")
+nySess    = input.session("0930-1600", "", inline = "n", group = "Sessions")
+nyCol     = input.color(color.new(color.orange, 0), "", inline = "n", group = "Sessions")
+showBoxes = input.bool(true, "Show session boxes", group = "Display")
+showLvls  = input.bool(true, "Extend last high and low until taken", group = "Display")
+showTable = input.bool(true, "Show sweep table", group = "Stats")
+tablePos  = input.string("Top right", "Table position", options = ["Top right", "Bottom right", "Top left", "Bottom left"], group = "Stats")
+
+// ---------- One session's state ----------
+type Sess
+    string name
+    color  col
+    bool   active  = false
+    float  hi      = na
+    float  lo      = na
+    box    bx      = na
+    float  lvlHi   = na
+    float  lvlLo   = na
+    line   lnHi    = na
+    line   lnLo    = na
+    bool   hiOpen  = false
+    bool   loOpen  = false
+    int    nDone   = 0
+    int    hiTaken = 0
+    int    loTaken = 0
+    int    hiRej   = 0
+    int    loRej   = 0
+
+// Advances one session by one bar. A finished session's high and low stay "open" until price
+// trades through them or the same session starts again. "Rejected" means the bar that took the
+// level closed back on the original side of it (a sweep).
+method step(Sess s, bool inS) =>
+    bool ended = s.active and not inS
+    bool start = inS and not s.active
+    if ended
+        s.active := false
+        s.nDone  += 1
+        s.lvlHi  := s.hi
+        s.lvlLo  := s.lo
+        s.hiOpen := true
+        s.loOpen := true
+        if showLvls
+            s.lnHi := line.new(bar_index - 1, s.hi, bar_index, s.hi, color = s.col, style = line.style_dashed)
+            s.lnLo := line.new(bar_index - 1, s.lo, bar_index, s.lo, color = s.col, style = line.style_dashed)
+    if start
+        s.hiOpen := false
+        s.loOpen := false
+        s.active := true
+        s.hi     := high
+        s.lo     := low
+        if showBoxes
+            s.bx := box.new(bar_index, high, bar_index, low, border_color = s.col, bgcolor = color.new(s.col, 90), text = s.name, text_color = s.col, text_size = size.tiny, text_halign = text.align_left, text_valign = text.align_top)
+    else if inS
+        s.hi := math.max(s.hi, high)
+        s.lo := math.min(s.lo, low)
+        if not na(s.bx)
+            s.bx.set_right(bar_index)
+            s.bx.set_top(s.hi)
+            s.bx.set_bottom(s.lo)
+    if s.hiOpen and not ended
+        if high > s.lvlHi
+            s.hiOpen  := false
+            s.hiTaken += 1
+            bool rej = close < s.lvlHi
+            if rej
+                s.hiRej += 1
+            if not na(s.lnHi)
+                s.lnHi.set_x2(bar_index)
+            if showLvls and rej
+                label.new(bar_index, s.lvlHi, "x", style = label.style_label_down, color = color.new(s.col, 30), textcolor = color.white, size = size.tiny)
+        else if not na(s.lnHi)
+            s.lnHi.set_x2(bar_index)
+    if s.loOpen and not ended
+        if low < s.lvlLo
+            s.loOpen  := false
+            s.loTaken += 1
+            bool rej = close > s.lvlLo
+            if rej
+                s.loRej += 1
+            if not na(s.lnLo)
+                s.lnLo.set_x2(bar_index)
+            if showLvls and rej
+                label.new(bar_index, s.lvlLo, "x", style = label.style_label_up, color = color.new(s.col, 30), textcolor = color.white, size = size.tiny)
+        else if not na(s.lnLo)
+            s.lnLo.set_x2(bar_index)
+    s
+
+var Sess asia = Sess.new("Asia", asiaCol)
+var Sess lon  = Sess.new("London", lonCol)
+var Sess ny   = Sess.new("New York", nyCol)
+
+bool intraday = timeframe.isintraday
+if intraday
+    if asiaOn
+        asia.step(not na(time(timeframe.period, asiaSess, tz)))
+    if lonOn
+        lon.step(not na(time(timeframe.period, lonSess, tz)))
+    if nyOn
+        ny.step(not na(time(timeframe.period, nySess, tz)))
+
+// ---------- Table ----------
+// Rates count only levels that were resolved: taken, or expired when the same session began again.
+pct(int a, int b) => b > 0 ? str.tostring(100.0 * a / b, "#") + "%" : "-"
+
+pos = switch tablePos
+    "Top right"    => position.top_right
+    "Bottom right" => position.bottom_right
+    "Top left"     => position.top_left
+    => position.bottom_left
+
+var table tb = table.new(pos, 5, 5, bgcolor = color.new(color.black, 20), border_width = 1, border_color = color.new(color.gray, 60))
+row(int i, Sess s) =>
+    int dh = s.nDone - (s.hiOpen ? 1 : 0)
+    int dl = s.nDone - (s.loOpen ? 1 : 0)
+    tb.cell(0, i, s.name, text_color = s.col, text_size = size.small)
+    tb.cell(1, i, str.tostring(s.nDone), text_color = color.white, text_size = size.small)
+    tb.cell(2, i, pct(s.hiTaken, dh) + " / " + pct(s.loTaken, dl), text_color = color.white, text_size = size.small)
+    tb.cell(3, i, pct(s.hiRej, s.hiTaken) + " / " + pct(s.loRej, s.loTaken), text_color = color.white, text_size = size.small)
+    tb.cell(4, i, (s.hiOpen ? "H " : "") + (s.loOpen ? "L" : ""), text_color = color.gray, text_size = size.small)
+
+if showTable and barstate.islast
+    tb.cell(0, 0, "Session", text_color = color.white, text_size = size.small)
+    tb.cell(1, 0, "Done", text_color = color.white, text_size = size.small)
+    tb.cell(2, 0, "High / low taken", text_color = color.white, text_size = size.small)
+    tb.cell(3, 0, "Closed back (sweep)", text_color = color.white, text_size = size.small)
+    tb.cell(4, 0, "Still open", text_color = color.white, text_size = size.small)
+    row(1, asia)
+    row(2, lon)
+    row(3, ny)
+    if not intraday
+        tb.cell(0, 4, "Use an intraday chart", text_color = color.orange, text_size = size.tiny)

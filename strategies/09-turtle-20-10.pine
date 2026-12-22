@@ -1,0 +1,25 @@
+//@version=6
+// Long only. Buy a close above the highest high of the last 20 days.
+// Sell a close below the lowest low of the last 10 days, or on a stop 2 ATR under the entry.
+strategy("Turtle 20/10 breakout", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+
+inLen = input.int(20, "Breakout days", minval = 2)
+outLen = input.int(10, "Exit days", minval = 2)
+atrLen = input.int(20, "ATR length", minval = 2)
+atrMult = input.float(2, "Stop ATRs", minval = 0.5)
+
+upper = ta.highest(high, inLen)[1]
+lower = ta.lowest(low, outLen)[1]
+atr = ta.atr(atrLen)
+var float stopPx = na
+
+if strategy.position_size == 0 and close > upper
+    stopPx := close - atrMult * atr
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0
+    strategy.exit("Stop", "Long", stop = stopPx)
+    if close < lower
+        strategy.close("Long")
+
+plot(upper, "Breakout level", color = color.teal)
+plot(lower, "Exit level", color = color.orange)

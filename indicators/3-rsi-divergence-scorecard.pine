@@ -1,0 +1,141 @@
+// This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+//@version=6
+indicator("RSI Divergence Scorecard", "RSI Div Score", overlay = false, max_lines_count = 500, max_labels_count = 500)
+
+// ---------- Inputs ----------
+rsiLen     = input.int(14, "RSI length", minval = 2)
+src        = input.source(close, "RSI source")
+pivL       = input.int(5, "Pivot bars left", minval = 1)
+pivR       = input.int(5, "Pivot bars right", minval = 1, tooltip = "A pivot is confirmed this many bars after it forms. Signals appear on the confirmation bar, never earlier.")
+minGap     = input.int(5, "Min bars between pivots", minval = 1)
+maxGap     = input.int(60, "Max bars between pivots", minval = 2)
+showHidden = input.bool(true, "Show hidden divergences")
+fwdBars    = input.int(20, "Score each signal after N bars", minval = 1, group = "Scorecard")
+showTable  = input.bool(true, "Show scorecard", group = "Scorecard")
+tablePos   = input.string("Bottom left", "Table position", options = ["Top right", "Bottom right", "Top left", "Bottom left"], group = "Scorecard")
+
+cBull = color.new(color.green, 0)
+cBear = color.new(color.red, 0)
+cHBull = color.new(color.teal, 0)
+cHBear = color.new(color.orange, 0)
+
+// ---------- RSI ----------
+r = ta.rsi(src, rsiLen)
+plot(r, "RSI", color.new(color.purple, 0), 2)
+hline(70, "Overbought", color.new(color.gray, 50), hline.style_dashed)
+hline(50, "Middle", color.new(color.gray, 70), hline.style_dotted)
+hline(30, "Oversold", color.new(color.gray, 50), hline.style_dashed)
+
+// ---------- Pivots on RSI, compared with price at the same bars ----------
+float pl = ta.pivotlow(r, pivL, pivR)
+float ph = ta.pivothigh(r, pivL, pivR)
+
+var int   loBar = na
+var float loRsi = na
+var float loPx  = na
+var int   hiBar = na
+var float hiRsi = na
+var float hiPx  = na
+
+bool regBull = false
+bool hidBull = false
+bool regBear = false
+bool hidBear = false
+
+if not na(pl)
+    int   b  = bar_index - pivR
+    float rv = r[pivR]
+    float pv = low[pivR]
+    if not na(loBar) and b - loBar >= minGap and b - loBar <= maxGap
+        regBull := pv < loPx and rv > loRsi
+        hidBull := showHidden and pv > loPx and rv < loRsi
+        if regBull or hidBull
+            line.new(loBar, loRsi, b, rv, color = regBull ? cBull : cHBull, width = 2, style = regBull ? line.style_solid : line.style_dashed)
+            label.new(bar_index, rv, regBull ? "Bull" : "H Bull", style = label.style_label_up, color = regBull ? cBull : cHBull, textcolor = color.white, size = size.tiny)
+    loBar := b
+    loRsi := rv
+    loPx  := pv
+
+if not na(ph)
+    int   b  = bar_index - pivR
+    float rv = r[pivR]
+    float pv = high[pivR]
+    if not na(hiBar) and b - hiBar >= minGap and b - hiBar <= maxGap
+        regBear := pv > hiPx and rv < hiRsi
+        hidBear := showHidden and pv < hiPx and rv > hiRsi
+        if regBear or hidBear
+            line.new(hiBar, hiRsi, b, rv, color = regBear ? cBear : cHBear, width = 2, style = regBear ? line.style_solid : line.style_dashed)
+            label.new(bar_index, rv, regBear ? "Bear" : "H Bear", style = label.style_label_down, color = regBear ? cBear : cHBear, textcolor = color.white, size = size.tiny)
+    hiBar := b
+    hiRsi := rv
+    hiPx  := pv
+
+// ---------- Scorecard ----------
+// Each signal is recorded at the close of its confirmation bar and scored fwdBars later:
+// "right" means price moved in the signal's direction from that close.
+var array<int>   evBar  = array.new<int>()
+var array<float> evPx   = array.new<float>()
+var array<int>   evType = array.new<int>()   // 0 bull, 1 bear, 2 hidden bull, 3 hidden bear
+var array<int>   nSig   = array.from(0, 0, 0, 0)
+var array<int>   nDone  = array.from(0, 0, 0, 0)
+var array<int>   nRight = array.from(0, 0, 0, 0)
+var array<float> sumRet = array.from(0.0, 0.0, 0.0, 0.0)
+
+addSignal(int k) =>
+    evBar.push(bar_index)
+    evPx.push(close)
+    evType.push(k)
+    nSig.set(k, nSig.get(k) + 1)
+
+if regBull
+    addSignal(0)
+if regBear
+    addSignal(1)
+if hidBull
+    addSignal(2)
+if hidBear
+    addSignal(3)
+
+int n = evBar.size()
+if n > 0
+    for i = n - 1 to 0
+        if bar_index - evBar.get(i) >= fwdBars
+            int   k   = evType.get(i)
+            float dirn = k == 0 or k == 2 ? 1.0 : -1.0
+            float ret = dirn * (close - evPx.get(i)) / evPx.get(i) * 100.0
+            nDone.set(k, nDone.get(k) + 1)
+            sumRet.set(k, sumRet.get(k) + ret)
+            if ret > 0
+                nRight.set(k, nRight.get(k) + 1)
+            evBar.remove(i)
+            evPx.remove(i)
+            evType.remove(i)
+
+alertcondition(regBull, "Bullish divergence", "Regular bullish RSI divergence confirmed")
+alertcondition(regBear, "Bearish divergence", "Regular bearish RSI divergence confirmed")
+alertcondition(hidBull, "Hidden bullish divergence", "Hidden bullish RSI divergence confirmed")
+alertcondition(hidBear, "Hidden bearish divergence", "Hidden bearish RSI divergence confirmed")
+
+pos = switch tablePos
+    "Top right"    => position.top_right
+    "Bottom right" => position.bottom_right
+    "Top left"     => position.top_left
+    => position.bottom_left
+
+var table tb = table.new(pos, 5, 5, bgcolor = color.new(color.black, 20), border_width = 1, border_color = color.new(color.gray, 60))
+if showTable and barstate.islast
+    color txt = color.white
+    tb.cell(0, 0, "Type", text_color = txt, text_size = size.small)
+    tb.cell(1, 0, "Signals", text_color = txt, text_size = size.small)
+    tb.cell(2, 0, "Scored", text_color = txt, text_size = size.small)
+    tb.cell(3, 0, "Right after " + str.tostring(fwdBars) + " bars", text_color = txt, text_size = size.small)
+    tb.cell(4, 0, "Avg move", text_color = txt, text_size = size.small)
+    array<string> names = array.from("Bull", "Bear", "Hidden bull", "Hidden bear")
+    array<color>  cols  = array.from(cBull, cBear, cHBull, cHBear)
+    for k = 0 to 3
+        int d = nDone.get(k)
+        tb.cell(0, k + 1, names.get(k), text_color = cols.get(k), text_size = size.small)
+        tb.cell(1, k + 1, str.tostring(nSig.get(k)), text_color = txt, text_size = size.small)
+        tb.cell(2, k + 1, str.tostring(d), text_color = txt, text_size = size.small)
+        tb.cell(3, k + 1, d > 0 ? str.tostring(100.0 * nRight.get(k) / d, "#.0") + "%" : "-", text_color = txt, text_size = size.small)
+        tb.cell(4, k + 1, d > 0 ? str.tostring(sumRet.get(k) / d, "#.00") + "%" : "-", text_color = txt, text_size = size.small)

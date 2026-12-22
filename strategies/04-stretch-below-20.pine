@@ -1,0 +1,25 @@
+//@version=6
+// Long only. In an uptrend, buy when the close is 3% or more under its 20-day average.
+// Sell when price closes back above that average, after 20 days, or on an 8% stop.
+strategy("Stretch below the 20-day", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+
+avgLen = input.int(20, "Average", minval = 2)
+stretchPct = input.float(3, "Stretch %", minval = 0.5)
+trendLen = input.int(200, "Trend average", minval = 2)
+stopPct = input.float(8, "Stop %", minval = 0.5)
+maxDays = input.int(20, "Max days held", minval = 1)
+
+trend = ta.sma(close, trendLen)
+avg = ta.sma(close, avgLen)
+var int held = 0
+held := strategy.position_size > 0 ? held + 1 : 0
+
+if strategy.position_size == 0 and close > trend and close <= avg * (1 - stretchPct / 100)
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0
+    strategy.exit("Stop", "Long", stop = strategy.position_avg_price * (1 - stopPct / 100))
+    if close > avg or held >= maxDays
+        strategy.close("Long")
+
+plot(avg, "Average", color = color.teal)
+plot(trend, "Trend average", color = color.orange)

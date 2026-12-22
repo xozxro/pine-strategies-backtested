@@ -1,0 +1,21 @@
+//@version=6
+// Long only. Buy when the 9-day EMA crosses above the 21-day EMA.
+// Sell when it crosses back under, or on an 8% stop.
+strategy("9/21 EMA crossover", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+
+fastLen = input.int(9, "Fast EMA", minval = 1)
+slowLen = input.int(21, "Slow EMA", minval = 2)
+stopPct = input.float(8, "Stop %", minval = 0.5)
+
+fast = ta.ema(close, fastLen)
+slow = ta.ema(close, slowLen)
+
+if strategy.position_size == 0 and ta.crossover(fast, slow)
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0
+    strategy.exit("Stop", "Long", stop = strategy.position_avg_price * (1 - stopPct / 100))
+    if ta.crossunder(fast, slow)
+        strategy.close("Long")
+
+plot(fast, "Fast EMA", color = color.teal)
+plot(slow, "Slow EMA", color = color.orange, linewidth = 2)

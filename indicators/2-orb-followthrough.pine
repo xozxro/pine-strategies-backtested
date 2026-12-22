@@ -1,0 +1,133 @@
+// This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+//@version=6
+indicator("Opening Range Breakout Follow-Through Stats", "ORB Stats", overlay = true)
+
+// ---------- Inputs ----------
+orMins    = input.int(15, "Opening range (minutes)", minval = 1, maxval = 240)
+sess      = input.session("0930-1600", "Session")
+tz        = input.string("America/New_York", "Session time zone", tooltip = "IANA name, e.g. America/New_York, Europe/London, Asia/Tokyo.")
+ext1      = input.float(1.0, "Target 1 (x range width)", minval = 0.1, step = 0.25)
+ext2      = input.float(2.0, "Target 2 (x range width)", minval = 0.1, step = 0.25)
+showExt   = input.bool(true, "Show target levels")
+showMarks = input.bool(true, "Mark first breakout")
+showTable = input.bool(true, "Show follow-through table", group = "Stats")
+tablePos  = input.string("Top right", "Table position", options = ["Top right", "Bottom right", "Top left", "Bottom left"], group = "Stats")
+
+// ---------- Session and opening range ----------
+bool inSess    = not na(time(timeframe.period, sess, tz))
+bool sessStart = inSess and not inSess[1]
+
+var int   sessT0  = na
+var float orHi    = na
+var float orLo    = na
+var bool  orDone  = false
+var int   dir     = 0       // first breakout of the session: 1 up, -1 down, 0 none yet
+var bool  hit1    = false
+var bool  hit2    = false
+var bool  backIn  = false
+
+// Stats across all sessions on the chart
+var int nSess  = 0
+var int nUp    = 0
+var int nDn    = 0
+var int nHit1  = 0
+var int nHit2  = 0
+var int nBack  = 0
+
+if sessStart
+    sessT0 := time
+    orHi   := high
+    orLo   := low
+    orDone := false
+    dir    := 0
+    hit1   := false
+    hit2   := false
+    backIn := false
+    nSess  += 1
+
+bool inOR = inSess and not na(sessT0) and time < sessT0 + orMins * 60000
+if inOR and not sessStart
+    orHi := math.max(orHi, high)
+    orLo := math.min(orLo, low)
+
+bool orReady = inSess and not inOR and not na(orHi)
+if orReady and not orDone
+    orDone := true
+
+float w = orHi - orLo
+
+// ---------- Breakout and follow-through ----------
+bool brkUp = false
+bool brkDn = false
+if orReady and dir == 0
+    if close > orHi
+        dir   := 1
+        brkUp := true
+        nUp   += 1
+    else if close < orLo
+        dir   := -1
+        brkDn := true
+        nDn   += 1
+
+if orReady and dir != 0
+    float t1 = dir == 1 ? orHi + ext1 * w : orLo - ext1 * w
+    float t2 = dir == 1 ? orHi + ext2 * w : orLo - ext2 * w
+    if not hit1 and (dir == 1 ? high >= t1 : low <= t1)
+        hit1  := true
+        nHit1 += 1
+    if not hit2 and (dir == 1 ? high >= t2 : low <= t2)
+        hit2  := true
+        nHit2 += 1
+    if not backIn and not hit1 and (dir == 1 ? close < orHi : close > orLo)
+        backIn := true
+        nBack  += 1
+
+// ---------- Plots ----------
+bool show = inSess and orDone
+plot(show ? orHi : na, "OR high", color.new(color.green, 0), 2, plot.style_linebr)
+plot(show ? orLo : na, "OR low", color.new(color.red, 0), 2, plot.style_linebr)
+plot(show ? (orHi + orLo) / 2 : na, "OR mid", color.new(color.gray, 30), 1, plot.style_linebr)
+plot(show and showExt ? orHi + ext1 * w : na, "Up target 1", color.new(color.green, 55), 1, plot.style_linebr)
+plot(show and showExt ? orLo - ext1 * w : na, "Down target 1", color.new(color.red, 55), 1, plot.style_linebr)
+plot(show and showExt ? orHi + ext2 * w : na, "Up target 2", color.new(color.green, 75), 1, plot.style_linebr)
+plot(show and showExt ? orLo - ext2 * w : na, "Down target 2", color.new(color.red, 75), 1, plot.style_linebr)
+bgcolor(inOR ? color.new(color.yellow, 92) : na, title = "Opening range window")
+plotshape(showMarks and brkUp, "Breakout up", shape.triangleup, location.belowbar, color.green, size = size.small)
+plotshape(showMarks and brkDn, "Breakout down", shape.triangledown, location.abovebar, color.red, size = size.small)
+
+alertcondition(brkUp, "ORB up", "First close above the opening range")
+alertcondition(brkDn, "ORB down", "First close below the opening range")
+
+// ---------- Table ----------
+pct(int a, int b) => b > 0 ? str.tostring(100.0 * a / b, "#.0") + "%" : "-"
+
+pos = switch tablePos
+    "Top right"    => position.top_right
+    "Bottom right" => position.bottom_right
+    "Top left"     => position.top_left
+    => position.bottom_left
+
+var table tb = table.new(pos, 3, 7, bgcolor = color.new(color.black, 20), border_width = 1, border_color = color.new(color.gray, 60))
+if showTable and barstate.islast
+    color txt = color.white
+    int nBrk = nUp + nDn
+    tb.cell(0, 0, "Sessions", text_color = txt, text_size = size.small)
+    tb.cell(1, 0, str.tostring(nSess), text_color = txt, text_size = size.small)
+    tb.cell(2, 0, "", text_color = txt, text_size = size.small)
+    tb.cell(0, 1, "Broke up / down", text_color = txt, text_size = size.small)
+    tb.cell(1, 1, str.tostring(nUp) + " / " + str.tostring(nDn), text_color = txt, text_size = size.small)
+    tb.cell(2, 1, pct(nBrk, nSess), text_color = txt, text_size = size.small)
+    tb.cell(0, 2, "Reached target 1", text_color = txt, text_size = size.small)
+    tb.cell(1, 2, str.tostring(nHit1), text_color = txt, text_size = size.small)
+    tb.cell(2, 2, pct(nHit1, nBrk), text_color = txt, text_size = size.small)
+    tb.cell(0, 3, "Reached target 2", text_color = txt, text_size = size.small)
+    tb.cell(1, 3, str.tostring(nHit2), text_color = txt, text_size = size.small)
+    tb.cell(2, 3, pct(nHit2, nBrk), text_color = txt, text_size = size.small)
+    tb.cell(0, 4, "Closed back inside first", text_color = txt, text_size = size.small)
+    tb.cell(1, 4, str.tostring(nBack), text_color = txt, text_size = size.small)
+    tb.cell(2, 4, pct(nBack, nBrk), text_color = txt, text_size = size.small)
+    tb.cell(0, 5, "Range width now", text_color = txt, text_size = size.small)
+    tb.cell(1, 5, na(w) ? "-" : str.tostring(w, format.mintick), text_color = txt, text_size = size.small)
+    tb.cell(2, 5, na(w) or close == 0 ? "-" : str.tostring(100.0 * w / close, "#.00") + "%", text_color = txt, text_size = size.small)
+    if timeframe.in_seconds() > orMins * 60 or timeframe.isdwm
+        tb.cell(0, 6, "Use a chart timeframe of " + str.tostring(orMins) + "m or lower", text_color = color.orange, text_size = size.tiny)

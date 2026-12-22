@@ -1,0 +1,124 @@
+// This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+//@version=6
+indicator("Expected Move Bands with Hit Rate", "EM HitRate", overlay = true, max_lines_count = 50, max_labels_count = 50)
+
+// ---------- Inputs ----------
+periodTf  = input.string("D", "Period", options = ["D", "W"], tooltip = "D = one session ahead, W = one week ahead. Bands anchor on the prior period's last close.")
+volMode   = input.string("Historical", "Volatility source", options = ["Historical", "Manual IV"])
+hvLen     = input.int(20, "Historical lookback (periods)", minval = 5, maxval = 250, tooltip = "Standard deviation of close-to-close log returns over this many completed periods.")
+ivPct     = input.float(30.0, "Manual IV (annual %)", minval = 1.0, step = 0.5, tooltip = "Used when Volatility source = Manual IV. Scaled with 252 trading days per year.")
+mult      = input.float(1.0, "Band width (standard deviations)", minval = 0.25, step = 0.25)
+showHalf  = input.bool(true, "Show half-move lines")
+callWall  = input.float(0.0, "Call wall", minval = 0.0, group = "Optional levels", tooltip = "0 hides the line. Enter levels from your own options data.")
+putWall   = input.float(0.0, "Put wall", minval = 0.0, group = "Optional levels")
+gammaFlip = input.float(0.0, "Gamma flip", minval = 0.0, group = "Optional levels")
+showTable = input.bool(true, "Show hit-rate table", group = "Stats")
+tablePos  = input.string("Top right", "Table position", options = ["Top right", "Bottom right", "Top left", "Bottom left"], group = "Stats")
+
+// ---------- Period boundaries ----------
+bool newPeriod = bar_index > 0 and timeframe.change(periodTf)
+float yearFrac = periodTf == "D" ? 1.0 / 252.0 : 5.0 / 252.0
+
+// ---------- State ----------
+var array<float> rets = array.new<float>()
+var float anchor = na      // prior period close
+var float lastPeriodClose = na
+var float move   = na      // one-sigma move in price, times the width multiplier
+var float pHigh  = na
+var float pLow   = na
+var int   scored = 0
+var int   inside = 0
+var int   tchUp  = 0
+var int   tchDn  = 0
+var int   brkUp  = 0
+var int   brkDn  = 0
+
+// Score the period that just ended, then roll the anchor forward.
+if newPeriod
+    float prevClose = close[1]
+    if not na(anchor) and not na(move)
+        scored += 1
+        float up = anchor + move
+        float dn = anchor - move
+        if prevClose <= up and prevClose >= dn
+            inside += 1
+        if pHigh >= up
+            tchUp += 1
+        if pLow <= dn
+            tchDn += 1
+        if prevClose > up
+            brkUp += 1
+        if prevClose < dn
+            brkDn += 1
+    if not na(lastPeriodClose) and lastPeriodClose > 0
+        rets.push(math.log(prevClose / lastPeriodClose))
+        if rets.size() > hvLen
+            rets.shift()
+    lastPeriodClose := prevClose
+    anchor := prevClose
+    float sigma = na
+    if volMode == "Manual IV"
+        sigma := ivPct / 100.0 * math.sqrt(yearFrac)
+    else if rets.size() >= math.min(hvLen, 5)
+        sigma := rets.stdev()
+    move  := na(sigma) ? na : anchor * sigma * mult
+    pHigh := high
+    pLow  := low
+else
+    pHigh := na(pHigh) ? high : math.max(pHigh, high)
+    pLow  := na(pLow) ? low : math.min(pLow, low)
+
+// ---------- Plots ----------
+float upper = na(move) or newPeriod ? na : anchor + move
+float lower = na(move) or newPeriod ? na : anchor - move
+float mid   = na(move) or newPeriod ? na : anchor
+pU = plot(upper, "Upper expected move", color.new(color.green, 10), 2, plot.style_linebr)
+pL = plot(lower, "Lower expected move", color.new(color.red, 10), 2, plot.style_linebr)
+plot(mid, "Prior close", color.new(color.gray, 30), 1, plot.style_linebr)
+plot(showHalf and not na(upper) ? anchor + move / 2 : na, "Upper half move", color.new(color.green, 60), 1, plot.style_linebr)
+plot(showHalf and not na(lower) ? anchor - move / 2 : na, "Lower half move", color.new(color.red, 60), 1, plot.style_linebr)
+fill(pU, pL, color.new(color.blue, 95), "Expected move fill")
+
+plot(callWall > 0 ? callWall : na, "Call wall", color.new(color.lime, 0), 1, plot.style_circles)
+plot(putWall > 0 ? putWall : na, "Put wall", color.new(color.fuchsia, 0), 1, plot.style_circles)
+plot(gammaFlip > 0 ? gammaFlip : na, "Gamma flip", color.new(color.yellow, 0), 1, plot.style_circles)
+
+// ---------- Alerts ----------
+alertcondition(not na(upper) and ta.crossover(close, upper), "Close above expected move", "Close crossed above the upper expected move")
+alertcondition(not na(lower) and ta.crossunder(close, lower), "Close below expected move", "Close crossed below the lower expected move")
+
+// ---------- Table ----------
+pos = switch tablePos
+    "Top right"    => position.top_right
+    "Bottom right" => position.bottom_right
+    "Top left"     => position.top_left
+    => position.bottom_left
+
+// Standard normal CDF (Abramowitz-Stegun 26.2.17), used for the theoretical "inside" rate.
+normCdf(float x) =>
+    float k = 1.0 / (1.0 + 0.2316419 * math.abs(x))
+    float poly = k * (0.319381530 + k * (-0.356563782 + k * (1.781477937 + k * (-1.821255978 + k * 1.330274429))))
+    float tail = 0.3989422804 * math.exp(-0.5 * x * x) * poly
+    x >= 0 ? 1.0 - tail : tail
+
+pct(int n) => scored > 0 ? str.tostring(100.0 * n / scored, "#.0") + "%" : "-"
+
+var table t = table.new(pos, 2, 8, bgcolor = color.new(color.black, 20), border_width = 1, border_color = color.new(color.gray, 60))
+if showTable and barstate.islast
+    color txt = color.white
+    string per = periodTf == "D" ? "Daily" : "Weekly"
+    t.cell(0, 0, per + " move", text_color = txt, text_size = size.small)
+    t.cell(1, 0, na(move) ? "warming up" : "+/- " + str.tostring(move, format.mintick) + " (" + str.tostring(100.0 * move / anchor, "#.##") + "%)", text_color = txt, text_size = size.small)
+    t.cell(0, 1, "Periods scored", text_color = txt, text_size = size.small)
+    t.cell(1, 1, str.tostring(scored), text_color = txt, text_size = size.small)
+    t.cell(0, 2, "Closed inside", text_color = txt, text_size = size.small)
+    t.cell(1, 2, pct(inside), text_color = txt, text_size = size.small)
+    t.cell(0, 3, "Touched upper", text_color = txt, text_size = size.small)
+    t.cell(1, 3, pct(tchUp), text_color = txt, text_size = size.small)
+    t.cell(0, 4, "Touched lower", text_color = txt, text_size = size.small)
+    t.cell(1, 4, pct(tchDn), text_color = txt, text_size = size.small)
+    t.cell(0, 5, "Closed above", text_color = txt, text_size = size.small)
+    t.cell(1, 5, pct(brkUp), text_color = txt, text_size = size.small)
+    t.cell(0, 6, "Closed below", text_color = txt, text_size = size.small)
+    t.cell(1, 6, pct(brkDn), text_color = txt, text_size = size.small)
+    t.cell(0, 7, "Normal-curve inside: " + str.tostring(100.0 * (1.0 - 2.0 * (1.0 - normCdf(mult))), "#.0") + "%", text_color = color.gray, text_size = size.tiny)

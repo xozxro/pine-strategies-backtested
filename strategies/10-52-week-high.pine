@@ -1,0 +1,20 @@
+//@version=6
+// Long only. Buy a close above the highest close of the last 252 days.
+// Sell when price closes under its 50-day average, or on an 8% stop.
+strategy("52-week high breakout", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+
+highLen = input.int(252, "High lookback", minval = 2)
+exitLen = input.int(50, "Exit average", minval = 2)
+stopPct = input.float(8, "Stop %", minval = 0.5)
+
+yearHigh = ta.highest(close, highLen)[1]
+exitMa = ta.sma(close, exitLen)
+
+if strategy.position_size == 0 and close > yearHigh
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0
+    strategy.exit("Stop", "Long", stop = strategy.position_avg_price * (1 - stopPct / 100))
+    if close < exitMa
+        strategy.close("Long")
+
+plot(exitMa, "Exit average", color = color.orange)

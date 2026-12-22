@@ -1,0 +1,24 @@
+//@version=6
+// Long only. In an uptrend, buy a close below the lowest close of the last 7 days.
+// Sell a close above the highest close of the last 7 days, after 30 days, or on a 10% stop.
+strategy("Double 7s", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+
+len = input.int(7, "Lookback days", minval = 2)
+trendLen = input.int(200, "Trend average", minval = 2)
+stopPct = input.float(10, "Stop %", minval = 0.5)
+maxDays = input.int(30, "Max days held", minval = 1)
+
+trend = ta.sma(close, trendLen)
+lowest = ta.lowest(close, len)[1]
+highest = ta.highest(close, len)[1]
+var int held = 0
+held := strategy.position_size > 0 ? held + 1 : 0
+
+if strategy.position_size == 0 and close > trend and close < lowest
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0
+    strategy.exit("Stop", "Long", stop = strategy.position_avg_price * (1 - stopPct / 100))
+    if close > highest or held >= maxDays
+        strategy.close("Long")
+
+plot(trend, "Trend average", color = color.orange)

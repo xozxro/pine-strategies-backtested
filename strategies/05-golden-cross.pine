@@ -1,0 +1,21 @@
+//@version=6
+// Long only. Hold while the 50-day average is above the 200-day average.
+// Sell when it falls back under, or on a 20% stop.
+strategy("Golden cross", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+
+fastLen = input.int(50, "Fast average", minval = 2)
+slowLen = input.int(200, "Slow average", minval = 3)
+stopPct = input.float(20, "Stop %", minval = 0.5)
+
+fast = ta.sma(close, fastLen)
+slow = ta.sma(close, slowLen)
+
+if strategy.position_size == 0 and fast > slow
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0
+    strategy.exit("Stop", "Long", stop = strategy.position_avg_price * (1 - stopPct / 100))
+    if fast < slow
+        strategy.close("Long")
+
+plot(fast, "Fast average", color = color.teal)
+plot(slow, "Slow average", color = color.orange, linewidth = 2)
