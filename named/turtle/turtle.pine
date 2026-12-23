@@ -1,0 +1,16 @@
+//@version=6
+// Long only. Buy a close above the 20-day high.
+// Sell a close below the 10-day low or 2 ATR under the signal close.
+strategy("Turtle 20/10 breakout", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+hi = ta.highest(high, 20)[1]
+lo = ta.lowest(low, 10)[1]
+n = ta.atr(20)
+var float stopPx = na
+plot(hi, color = color.green)
+plot(lo, color = color.red)
+if strategy.position_size == 0 and close > hi
+    stopPx := close - 2 * n
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0 and (close < lo or close < stopPx)
+    strategy.close("Long")
