@@ -3,13 +3,44 @@
 Pine Script v6 trading strategies with their source and tested numbers, plus five indicators that keep score.
 Twelve named setups on daily bars, and ten classic rules on SPY. Run any of them in your browser.
 
+**Jump to:** [12 named strategies](#twelve-named-strategies) · [strategy results](#the-strategies) · [Pine Script indicators](#the-indicators) · [how to use a script](#use-a-script) · [method and limits](#method-and-limits)
+
+## Backtest Pine Script on long history
+
+Put the strategy on a daily chart and open the Strategy Tester.
+It runs your rules once per historical bar.
+Here that's ten years of SPY: 2,511 daily bars, 2016-12-20 to 2026-12-16.
+Set commission and slippage first, or the report flatters the strategy.
+Then check net profit against buy and hold.
+[How to backtest in Pine Script](https://sidechair.trading/pine/docs/guide/pine-script-backtesting?ref=gh-readme-how) covers each setting.
+
+## What the twelve scripts returned
+
+On daily bars to Dec 23, 2026, four of the twelve made money.
+One beat buy and hold: the 1 percent candle rule on BTC.
+It made +56.4% against +40.2% for holding.
+The 9/21 EMA cross made +107.2% on SPY.
+Holding SPY made +224.1%.
+The worst, the 5 EMA alert candle short, lost 55.5%.
+[Run the 9/21 EMA cross yourself][a-ema-9-21].
+
+## Run one in one click
+
+Click "Run it" beside any script in the tables below.
+It opens in the Sidechair Pine editor with the chart loaded.
+Read the Strategy Tester: net profit, trades, max drawdown and profit factor.
+You don't need an account or a TradingView plan.
+Then change the symbol, timeframe or inputs.
+Try [the Turtle breakout on SPY][a-turtle], or [paste your own script](https://sidechair.trading/pine?ref=gh-readme-run).
+
+## Where the numbers come from
+
 Every number in [the SPY table](#the-strategies) comes from running the exact file in this repo, in the Sidechair Pine engine, over SPY daily bars from 2016-12-20 to 2026-12-16 (2511 bars). Costs are on. Nothing is hand-edited.
 
-**Run any script free in your browser:** every "Run it" link below opens that script in the [Sidechair Pine editor](https://sidechair.trading/pine?ref=gh-strategies) with the chart ready. Edit it, change the market or the inputs, and read the Strategy Tester.
-
-**Jump to:** [12 named strategies](#twelve-named-strategies) · [strategy results](#the-strategies) Â· [Pine Script indicators](#the-indicators) Â· [how to use a script](#use-a-script) Â· [method and limits](#method-and-limits)
-
 No TradingView plan needed to backtest these: the [free Pine Script editor in your browser](https://sidechair.trading/pine?ref=gh-strategies) runs them on its own engine, so figures can differ from TradingView's.
+
+[a-ema-9-21]: https://sidechair.trading/pine?insert=Ly9AdmVyc2lvbj02Ci8vIExvbmcgb25seS4gQnV5IHRoZSA5LzIxIEVNQSBjcm9zcyB1cCwgc2VsbCB0aGUgY3Jvc3MgZG93bi4Kc3RyYXRlZ3koIjkvMjEgRU1BIGNyb3NzIiwgb3ZlcmxheSA9IHRydWUsIGluaXRpYWxfY2FwaXRhbCA9IDEwMDAwLCBkZWZhdWx0X3F0eV90eXBlID0gc3RyYXRlZ3kucGVyY2VudF9vZl9lcXVpdHksIGRlZmF1bHRfcXR5X3ZhbHVlID0gMTAwLCBjb21taXNzaW9uX3R5cGUgPSBzdHJhdGVneS5jb21taXNzaW9uLnBlcmNlbnQsIGNvbW1pc3Npb25fdmFsdWUgPSAwLjA1LCBzbGlwcGFnZSA9IDIpCgpmYXN0ID0gdGEuZW1hKGNsb3NlLCA5KQpzbG93ID0gdGEuZW1hKGNsb3NlLCAyMSkKcGxvdChmYXN0LCBjb2xvciA9IGNvbG9yLmdyZWVuKQpwbG90KHNsb3csIGNvbG9yID0gY29sb3IucmVkKQppZiB0YS5jcm9zc292ZXIoZmFzdCwgc2xvdykKICAgIHN0cmF0ZWd5LmVudHJ5KCJMb25nIiwgc3RyYXRlZ3kubG9uZykKaWYgdGEuY3Jvc3N1bmRlcihmYXN0LCBzbG93KQogICAgc3RyYXRlZ3kuY2xvc2UoIkxvbmciKQo&symbol=SPY&tf=1D&ref=gh-readme-results
+[a-turtle]: https://sidechair.trading/pine?insert=Ly9AdmVyc2lvbj02Ci8vIExvbmcgb25seS4gQnV5IGEgY2xvc2UgYWJvdmUgdGhlIDIwLWRheSBoaWdoLgovLyBTZWxsIGEgY2xvc2UgYmVsb3cgdGhlIDEwLWRheSBsb3cgb3IgMiBBVFIgdW5kZXIgdGhlIHNpZ25hbCBjbG9zZS4Kc3RyYXRlZ3koIlR1cnRsZSAyMC8xMCBicmVha291dCIsIG92ZXJsYXkgPSB0cnVlLCBpbml0aWFsX2NhcGl0YWwgPSAxMDAwMCwgZGVmYXVsdF9xdHlfdHlwZSA9IHN0cmF0ZWd5LnBlcmNlbnRfb2ZfZXF1aXR5LCBkZWZhdWx0X3F0eV92YWx1ZSA9IDEwMCwgY29tbWlzc2lvbl90eXBlID0gc3RyYXRlZ3kuY29tbWlzc2lvbi5wZXJjZW50LCBjb21taXNzaW9uX3ZhbHVlID0gMC4wNSwgc2xpcHBhZ2UgPSAyKQoKaGkgPSB0YS5oaWdoZXN0KGhpZ2gsIDIwKVsxXQpsbyA9IHRhLmxvd2VzdChsb3csIDEwKVsxXQpuID0gdGEuYXRyKDIwKQp2YXIgZmxvYXQgc3RvcFB4ID0gbmEKcGxvdChoaSwgY29sb3IgPSBjb2xvci5ncmVlbikKcGxvdChsbywgY29sb3IgPSBjb2xvci5yZWQpCmlmIHN0cmF0ZWd5LnBvc2l0aW9uX3NpemUgPT0gMCBhbmQgY2xvc2UgPiBoaQogICAgc3RvcFB4IDo9IGNsb3NlIC0gMiAqIG4KICAgIHN0cmF0ZWd5LmVudHJ5KCJMb25nIiwgc3RyYXRlZ3kubG9uZykKaWYgc3RyYXRlZ3kucG9zaXRpb25fc2l6ZSA-IDAgYW5kIChjbG9zZSA8IGxvIG9yIGNsb3NlIDwgc3RvcFB4KQogICAgc3RyYXRlZ3kuY2xvc2UoIkxvbmciKQo&symbol=SPY&tf=1D&ref=gh-readme-run
 
 ## Twelve named strategies
 
