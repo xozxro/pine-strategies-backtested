@@ -1,0 +1,10 @@
+//@version=6
+// Long above a 20-day rolling VWAP, short below it.
+strategy("20-day VWAP trend", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+v = ta.sma(hlc3 * volume, 20) / ta.sma(volume, 20)
+plot(v, color = color.orange)
+if close > v and strategy.position_size <= 0
+    strategy.entry("Long", strategy.long)
+if close < v and strategy.position_size >= 0
+    strategy.entry("Short", strategy.short)

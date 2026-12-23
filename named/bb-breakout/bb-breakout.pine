@@ -1,0 +1,11 @@
+//@version=6
+// Long and short. A close through either 20, 2 Bollinger Band sets the position.
+strategy("Bollinger Band breakout", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+[m, u, l] = ta.bb(close, 20, 2)
+plot(u)
+plot(l)
+if ta.crossover(close, u)
+    strategy.entry("Long", strategy.long)
+if ta.crossunder(close, l)
+    strategy.entry("Short", strategy.short)

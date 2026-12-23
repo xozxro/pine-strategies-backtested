@@ -1,0 +1,14 @@
+//@version=6
+// Fade a sweep of the 20-bar high or low. Stop at the sweep tip, 2R target.
+strategy("Liquidity sweep reversal", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+lo = ta.lowest(low, 20)[1]
+hi = ta.highest(high, 20)[1]
+plot(lo, color = color.red)
+plot(hi, color = color.green)
+if strategy.position_size == 0 and low < lo and close > lo
+    strategy.entry("Long", strategy.long)
+    strategy.exit("XL", "Long", stop = low, limit = close + 2 * (close - low))
+if strategy.position_size == 0 and high > hi and close < hi
+    strategy.entry("Short", strategy.short)
+    strategy.exit("XS", "Short", stop = high, limit = close - 2 * (high - close))

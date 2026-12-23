@@ -1,0 +1,12 @@
+//@version=6
+// Follow an outside bar that closes beyond the prior range. Stop at its other end, 2R target.
+strategy("Outside bar continuation", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+up = high > high[1] and low < low[1] and close > high[1]
+dn = high > high[1] and low < low[1] and close < low[1]
+if strategy.position_size == 0 and up
+    strategy.entry("Long", strategy.long)
+    strategy.exit("XL", "Long", stop = low, limit = close + 2 * (close - low))
+if strategy.position_size == 0 and dn
+    strategy.entry("Short", strategy.short)
+    strategy.exit("XS", "Short", stop = high, limit = close - 2 * (high - close))

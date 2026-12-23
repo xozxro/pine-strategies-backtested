@@ -1,0 +1,12 @@
+//@version=6
+// Long and short. The 9 EMA crossing a 20-day rolling VWAP flips the position.
+strategy("9 EMA / 20-day VWAP cross", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+e = ta.ema(close, 9)
+v = ta.sma(hlc3 * volume, 20) / ta.sma(volume, 20)
+plot(e)
+plot(v, color = color.orange)
+if ta.crossover(e, v)
+    strategy.entry("Long", strategy.long)
+if ta.crossunder(e, v)
+    strategy.entry("Short", strategy.short)

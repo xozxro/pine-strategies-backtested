@@ -25,7 +25,7 @@ Dec 27, 2016 to Dec 23, 2026.
 
 Read Dec 23, 19:15 UTC, with that day's bar still open.
 Return counts any open trade.
-Costs: 0.05% commission, 2 ticks slippage, $10,000 account, all in per trade.
+Costs: 0.05% commission, 2 ticks slippage, $10,000 account, 100% of equity per trade.
 
 Source: [turtle.pine](turtle.pine). [All strategies](../../README.md).
 

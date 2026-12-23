@@ -1,0 +1,23 @@
+//@version=6
+// First close outside the week's first daily bar. Stop at the other side, 2R target, flat on Friday.
+strategy("Weekly opening range breakout", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+newWeek = ta.change(time("W")) != 0
+var float orH = na
+var float orL = na
+var bool done = false
+if newWeek
+    orH := high
+    orL := low
+    done := false
+last = dayofweek == dayofweek.friday
+if not newWeek and not done and not last and close > orH
+    done := true
+    strategy.entry("Long", strategy.long)
+    strategy.exit("XL", "Long", stop = orL, limit = close + 2 * (close - orL))
+if not newWeek and not done and not last and close < orL
+    done := true
+    strategy.entry("Short", strategy.short)
+    strategy.exit("XS", "Short", stop = orH, limit = close - 2 * (orH - close))
+if last
+    strategy.close_all()
