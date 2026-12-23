@@ -6,6 +6,10 @@ Every number below comes from running the exact file in this repo, in the Sidech
 
 **Run any script free in your browser:** every "Run it" link below opens that script in the [Sidechair Pine editor](https://sidechair.trading/pine?ref=gh-strategies) with the chart ready. Edit it, change the market or the inputs, and read the Strategy Tester.
 
+**Jump to:** [strategy results](#the-strategies) Â· [Pine Script indicators](#the-indicators) Â· [how to use a script](#use-a-script) Â· [method and limits](#method-and-limits)
+
+No TradingView plan needed to backtest these: the [free Pine Script editor in your browser](https://sidechair.trading/pine?ref=gh-strategies) runs them on its own engine, so figures can differ from TradingView's.
+
 ## The strategies
 
 Test rules: long only, 95% of equity per trade, one position at a time, $100,000 starting capital, 0.02% commission and one tick of slippage each side.
