@@ -52,6 +52,19 @@ No TradingView plan needed to backtest these: the [free Pine Script editor in yo
 
 23 rule sets with a full study page. Each folder has the exact script.
 
+<!-- study-cards -->
+<p>
+  <a href="https://sidechair.trading/turn-of-the-month-effect-backtest?ref=gh-study-turn-of-the-month-effect-backtest"><img src="cards/turn-of-the-month-effect-backtest.png" width="49%" alt="Turn of the month on SPY, daily bars, Dec 2016 to Dec 2026: +45.2% net, 64% win rate, 11.8% max drawdown, 116 trades. Buy and hold +209.1%. Hypothetical results."></a>
+  <a href="https://sidechair.trading/gap-fill-spy-backtest?ref=gh-study-gap-fill-spy-backtest"><img src="cards/gap-fill-spy-backtest.png" width="49%" alt="Gap fill on SPY, daily bars, Dec 2016 to Dec 2026: -76.1% net, 52% win rate, 77.1% max drawdown, 1,770 trades. Buy and hold +209.1%. Hypothetical results."></a>
+  <a href="https://sidechair.trading/rsi-2-strategy-backtest?ref=gh-study-rsi-2-strategy-backtest"><img src="cards/rsi-2-strategy-backtest.png" width="49%" alt="RSI(2) pullback on SPY, daily bars, Dec 2016 to Dec 2026: +32.3% net, 74% win rate, 14.4% max drawdown, 82 trades. Buy and hold +209.1%. Hypothetical results."></a>
+  <a href="https://sidechair.trading/golden-cross-spy-backtest?ref=gh-study-golden-cross-spy-backtest"><img src="cards/golden-cross-spy-backtest.png" width="49%" alt="Golden cross on SPY, daily bars, Dec 2016 to Dec 2026: +58.8% net, 67% win rate, 23.7% max drawdown, 3 closed trades, 1 open. Buy and hold +209.1%. Hypothetical results."></a>
+  <a href="https://sidechair.trading/opening-range-breakout-es-backtest?ref=gh-study-opening-range-breakout-es-backtest"><img src="cards/opening-range-breakout-es-backtest.png" width="49%" alt="Opening range breakout on ES, 15-minute bars, Oct 19 to Dec 16, 2026: +15.0% net, 43% win rate, 9.5% max drawdown, 40 trades. Buy and hold -8.6%. Hypothetical results."></a>
+  <a href="https://sidechair.trading/vwap-reversion-nq-backtest?ref=gh-study-vwap-reversion-nq-backtest"><img src="cards/vwap-reversion-nq-backtest.png" width="49%" alt="VWAP reversion on NQ, 15-minute bars, Oct 19 to Dec 16, 2026: -32.1% net, 57% win rate, 39.2% max drawdown, 70 trades. Buy and hold -10.0%. Hypothetical results."></a>
+  <a href="https://sidechair.trading/buy-the-dip-3-day-losing-streak-backtest?ref=gh-study-buy-the-dip-3-day-losing-streak-backtest"><img src="cards/buy-the-dip-3-day-losing-streak-backtest.png" width="49%" alt="Buy the dip after 3 down days on SPY, daily bars, Dec 2016 to Dec 2026: +17.7% net, 63% win rate, 24.5% max drawdown, 132 trades. Buy and hold +209.1%. Hypothetical results."></a>
+  <a href="https://sidechair.trading/london-breakout-eurusd-backtest?ref=gh-study-london-breakout-eurusd-backtest"><img src="cards/london-breakout-eurusd-backtest.png" width="49%" alt="London breakout on EURUSD, 1-hour bars, Dec 2025 to Dec 2026: +1.5% net, 52% win rate, 3.0% max drawdown, 255 trades. Buy and hold -9.1%. Hypothetical results."></a>
+</p>
+<!-- /study-cards -->
+
 | Study | Market | Net | Buy and hold | Trades | Max drawdown | Read |
 |---|---|---|---|---|---|---|
 | [200-day trend filter on SPY](studies/200-day-trend-filter-spy) | SPY 1D | $218,917 (+218.9%) | +389.4% | 60 | $30,999 (13.4%) | [Study](https://sidechair.trading/backtests/200-day-trend-filter-spy?ref=gh-study-200-day-trend-filter-spy) |
