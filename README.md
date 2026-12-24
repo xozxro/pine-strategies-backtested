@@ -3,6 +3,12 @@
 Pine Script v6 trading strategies with their source and tested numbers, plus five indicators that keep score.
 Twelve named setups on daily bars, and ten classic rules on SPY. Run any of them in your browser.
 
+[![Paste a Pine Script strategy and read the Strategy Tester](media/sidechair-loop-pine-backtest.gif)](https://sidechair.trading/pine?ref=gh-readme-run)
+
+Paste a strategy and the Strategy Tester fills in.
+The clip runs a 9/21 EMA cross on SPY daily, to Dec 22, 2026.
+Its dates and costs differ from the script below, so it reads +105.2%.
+
 **Jump to:** [23 backtest studies](#measured-backtest-studies) · [12 named strategies](#twelve-named-strategies) · [strategy results](#the-strategies) · [Pine Script indicators](#the-indicators) · [how to use a script](#use-a-script) · [results as CSV](#download-the-results) · [method and limits](#method-and-limits)
 
 ## Backtest Pine Script on long history
@@ -148,6 +154,32 @@ The scripts use standard Pine v6 (`strategy()`, `ta.*`, `input.*`), so they past
 53 backtests from sidechair.trading in one CSV: [data/sidechair-backtest-results.csv](data/sidechair-backtest-results.csv).
 Each row has the rules, window, trades, win rate, profit factor and drawdown.
 It's free to reuse under CC BY 4.0. [Columns, method and how to cite](data/README.md).
+
+## More in the same app
+
+### Dealer gamma by strike
+
+[![SPX dealer gamma by strike with the call wall, put wall and flip](media/sidechair-loop-gamma-levels.gif)](https://sidechair.trading/gamma-exposure?ref=gh-strategies)
+
+See the call wall, the put wall and the flip.
+The clip is SPX at the Dec 22, 2026 close.
+[Read gamma exposure by ticker](https://sidechair.trading/gamma-exposure?ref=gh-strategies). You don't need an account.
+
+### Options backtests without code
+
+[![A QQQ iron condor backtest with win rate, worst drop and buy and hold](media/sidechair-loop-options-backtest.gif)](https://sidechair.trading/options-backtest?ref=gh-strategies)
+
+The clip tests a QQQ iron condor: 30 days, 16 delta, $5 wide.
+It won 82% of 154 trades and made $616 since Dec 1, 2023.
+Holding 100 QQQ shares made $27,925 over the same stretch, to Dec 22, 2026.
+[Test a spread or a condor](https://sidechair.trading/options-backtest?ref=gh-strategies) on real option prices.
+
+### A tutor inside the lesson
+
+[![Asking the lesson tutor what a stopped-out contract costs](media/sidechair-loop-tutor.gif)](https://sidechair.trading/?ref=gh-strategies)
+
+Ask a question in the middle of a lesson.
+Here the tutor works out what a stopped-out ES contract costs.
 
 ## Method and limits
 
