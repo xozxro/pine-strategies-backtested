@@ -3,7 +3,7 @@
 Pine Script v6 trading strategies with their source and tested numbers, plus five indicators that keep score.
 Twelve named setups on daily bars, and ten classic rules on SPY. Run any of them in your browser.
 
-**Jump to:** [12 named strategies](#twelve-named-strategies) · [strategy results](#the-strategies) · [Pine Script indicators](#the-indicators) · [how to use a script](#use-a-script) · [results as CSV](#download-the-results) · [method and limits](#method-and-limits)
+**Jump to:** [23 backtest studies](#measured-backtest-studies) · [12 named strategies](#twelve-named-strategies) · [strategy results](#the-strategies) · [Pine Script indicators](#the-indicators) · [how to use a script](#use-a-script) · [results as CSV](#download-the-results) · [method and limits](#method-and-limits)
 
 ## Backtest Pine Script on long history
 
@@ -41,6 +41,36 @@ No TradingView plan needed to backtest these: the [free Pine Script editor in yo
 
 [a-ema-9-21]: https://sidechair.trading/pine?insert=Ly9AdmVyc2lvbj02Ci8vIExvbmcgb25seS4gQnV5IHRoZSA5LzIxIEVNQSBjcm9zcyB1cCwgc2VsbCB0aGUgY3Jvc3MgZG93bi4Kc3RyYXRlZ3koIjkvMjEgRU1BIGNyb3NzIiwgb3ZlcmxheSA9IHRydWUsIGluaXRpYWxfY2FwaXRhbCA9IDEwMDAwLCBkZWZhdWx0X3F0eV90eXBlID0gc3RyYXRlZ3kucGVyY2VudF9vZl9lcXVpdHksIGRlZmF1bHRfcXR5X3ZhbHVlID0gMTAwLCBjb21taXNzaW9uX3R5cGUgPSBzdHJhdGVneS5jb21taXNzaW9uLnBlcmNlbnQsIGNvbW1pc3Npb25fdmFsdWUgPSAwLjA1LCBzbGlwcGFnZSA9IDIpCgpmYXN0ID0gdGEuZW1hKGNsb3NlLCA5KQpzbG93ID0gdGEuZW1hKGNsb3NlLCAyMSkKcGxvdChmYXN0LCBjb2xvciA9IGNvbG9yLmdyZWVuKQpwbG90KHNsb3csIGNvbG9yID0gY29sb3IucmVkKQppZiB0YS5jcm9zc292ZXIoZmFzdCwgc2xvdykKICAgIHN0cmF0ZWd5LmVudHJ5KCJMb25nIiwgc3RyYXRlZ3kubG9uZykKaWYgdGEuY3Jvc3N1bmRlcihmYXN0LCBzbG93KQogICAgc3RyYXRlZ3kuY2xvc2UoIkxvbmciKQo&symbol=SPY&tf=1D&ref=gh-readme-results
 [a-turtle]: https://sidechair.trading/pine?insert=Ly9AdmVyc2lvbj02Ci8vIExvbmcgb25seS4gQnV5IGEgY2xvc2UgYWJvdmUgdGhlIDIwLWRheSBoaWdoLgovLyBTZWxsIGEgY2xvc2UgYmVsb3cgdGhlIDEwLWRheSBsb3cgb3IgMiBBVFIgdW5kZXIgdGhlIHNpZ25hbCBjbG9zZS4Kc3RyYXRlZ3koIlR1cnRsZSAyMC8xMCBicmVha291dCIsIG92ZXJsYXkgPSB0cnVlLCBpbml0aWFsX2NhcGl0YWwgPSAxMDAwMCwgZGVmYXVsdF9xdHlfdHlwZSA9IHN0cmF0ZWd5LnBlcmNlbnRfb2ZfZXF1aXR5LCBkZWZhdWx0X3F0eV92YWx1ZSA9IDEwMCwgY29tbWlzc2lvbl90eXBlID0gc3RyYXRlZ3kuY29tbWlzc2lvbi5wZXJjZW50LCBjb21taXNzaW9uX3ZhbHVlID0gMC4wNSwgc2xpcHBhZ2UgPSAyKQoKaGkgPSB0YS5oaWdoZXN0KGhpZ2gsIDIwKVsxXQpsbyA9IHRhLmxvd2VzdChsb3csIDEwKVsxXQpuID0gdGEuYXRyKDIwKQp2YXIgZmxvYXQgc3RvcFB4ID0gbmEKcGxvdChoaSwgY29sb3IgPSBjb2xvci5ncmVlbikKcGxvdChsbywgY29sb3IgPSBjb2xvci5yZWQpCmlmIHN0cmF0ZWd5LnBvc2l0aW9uX3NpemUgPT0gMCBhbmQgY2xvc2UgPiBoaQogICAgc3RvcFB4IDo9IGNsb3NlIC0gMiAqIG4KICAgIHN0cmF0ZWd5LmVudHJ5KCJMb25nIiwgc3RyYXRlZ3kubG9uZykKaWYgc3RyYXRlZ3kucG9zaXRpb25fc2l6ZSA-IDAgYW5kIChjbG9zZSA8IGxvIG9yIGNsb3NlIDwgc3RvcFB4KQogICAgc3RyYXRlZ3kuY2xvc2UoIkxvbmciKQo&symbol=SPY&tf=1D&ref=gh-readme-run
+
+## Measured backtest studies
+
+23 rule sets with a full study page. Each folder has the exact script.
+
+| Study | Market | Net | Buy and hold | Trades | Max drawdown | Read |
+|---|---|---|---|---|---|---|
+| [200-day trend filter on SPY](studies/200-day-trend-filter-spy) | SPY 1D | $218,917 (+218.9%) | +389.4% | 60 | $30,999 (13.4%) | [Study](https://sidechair.trading/backtests/200-day-trend-filter-spy?ref=gh-study-200-day-trend-filter-spy) |
+| [Bollinger Band reversion on IWM](studies/bollinger-band-reversion-iwm) | IWM 1D | $89,020 (+89.0%) | +228.6% | 101 | $75,916 (39.1%) | [Study](https://sidechair.trading/backtests/bollinger-band-reversion-iwm?ref=gh-study-bollinger-band-reversion-iwm) |
+| [Bollinger squeeze breakout on QQQ](studies/bollinger-squeeze-breakout-qqq) | QQQ 1D | -$2,474 (-2.5%) | +1,057.7% | 17 | $10,303 (10.2%) | [Study](https://sidechair.trading/backtests/bollinger-squeeze-breakout-qqq?ref=gh-study-bollinger-squeeze-breakout-qqq) |
+| [Buy the Dip After 3 Down Days: Backtest](studies/buy-the-dip-3-day-losing-streak-backtest) | SPY 1D | +17.7% | +209.1% | 132 | 24.5% | [Study](https://sidechair.trading/buy-the-dip-3-day-losing-streak-backtest?ref=gh-study-buy-the-dip-3-day-losing-streak-backtest) |
+| [50-day breakout with a chandelier exit on XLE](studies/chandelier-trend-breakout-xle) | XLE 1D | $42,123 (+42.1%) | +109.0% | 51 | $44,103 (33.2%) | [Study](https://sidechair.trading/backtests/chandelier-trend-breakout-xle?ref=gh-study-chandelier-trend-breakout-xle) |
+| [Double 7s mean reversion on SPY](studies/double-seven-mean-reversion-spy) | SPY 1D | $148,399 (+148.4%) | +389.4% | 283 | $30,250 (17.2%) | [Study](https://sidechair.trading/backtests/double-seven-mean-reversion-spy?ref=gh-study-double-seven-mean-reversion-spy) |
+| [Gap Fill Backtest on SPY](studies/gap-fill-spy-backtest) | SPY 1D | -76.1% | +209.1% | 1,770 | 77.1% | [Study](https://sidechair.trading/gap-fill-spy-backtest?ref=gh-study-gap-fill-spy-backtest) |
+| [50/200 moving average cross on QQQ](studies/golden-cross-50-200-qqq) | QQQ 1D | $533,027 (+533.0%) | +1,057.7% | 8 | $19,800 (12.8%) | [Study](https://sidechair.trading/backtests/golden-cross-50-200-qqq?ref=gh-study-golden-cross-50-200-qqq) |
+| [Golden Cross Backtest on SPY](studies/golden-cross-spy-backtest) | SPY 1D | +58.8% | +209.1% | 3 | 23.7% | [Study](https://sidechair.trading/golden-cross-spy-backtest?ref=gh-study-golden-cross-spy-backtest) |
+| [London Breakout Backtest on EURUSD](studies/london-breakout-eurusd-backtest) | EURUSD 1h | +1.5% | -9.1% | 255 | 3.0% | [Study](https://sidechair.trading/london-breakout-eurusd-backtest?ref=gh-study-london-breakout-eurusd-backtest) |
+| [MACD signal-line cross on MSFT](studies/macd-signal-cross-msft) | MSFT 1D | $13,696 (+13.7%) | +1,311.9% | 187 | $76,832 (46.8%) | [Study](https://sidechair.trading/backtests/macd-signal-cross-msft?ref=gh-study-macd-signal-cross-msft) |
+| [NR7 narrow-range breakout on QQQ](studies/nr7-breakout-qqq) | QQQ 1D | $19,453 (+19.5%) | +1,057.7% | 378 | $27,112 (19.7%) | [Study](https://sidechair.trading/backtests/nr7-breakout-qqq?ref=gh-study-nr7-breakout-qqq) |
+| [Opening Range Breakout Backtest on ES](studies/opening-range-breakout-es-backtest) | ES 15m | +15.0% | -8.6% | 40 | 9.5% | [Study](https://sidechair.trading/opening-range-breakout-es-backtest?ref=gh-study-opening-range-breakout-es-backtest) |
+| [30-minute opening range breakout on SPY](studies/opening-range-breakout-spy) | SPY 5m | -$21,453 (-21.5%) | +45.8% | 737 | $29,888 (29.9%) | [Study](https://sidechair.trading/backtests/opening-range-breakout-spy?ref=gh-study-opening-range-breakout-spy) |
+| [RSI(14) 30/70 reversal on JPM](studies/rsi-14-oversold-overbought-jpm) | JPM 1D | $190,355 (+190.4%) | +508.4% | 19 | $106,963 (64.3%) | [Study](https://sidechair.trading/backtests/rsi-14-oversold-overbought-jpm?ref=gh-study-rsi-14-oversold-overbought-jpm) |
+| [RSI(2) mean reversion on SPY](studies/rsi-2-mean-reversion-spy) | SPY 1D | $66,607 (+66.6%) | +389.4% | 153 | $18,131 (15.6%) | [Study](https://sidechair.trading/backtests/rsi-2-mean-reversion-spy?ref=gh-study-rsi-2-mean-reversion-spy) |
+| [RSI(2) Strategy Backtest on SPY](studies/rsi-2-strategy-backtest) | SPY 1D | +32.3% | +209.1% | 82 | 14.4% | [Study](https://sidechair.trading/rsi-2-strategy-backtest?ref=gh-study-rsi-2-strategy-backtest) |
+| [Sell in May (Halloween) rule on SPY](studies/sell-in-may-halloween-spy) | SPY 1D | $156,999 (+157.0%) | +389.4% | 20 | $52,542 (48.1%) | [Study](https://sidechair.trading/backtests/sell-in-may-halloween-spy?ref=gh-study-sell-in-may-halloween-spy) |
+| [Turn of the Month Effect Backtest](studies/turn-of-the-month-effect-backtest) | SPY 1D | +45.2% | +209.1% | 116 | 11.8% | [Study](https://sidechair.trading/turn-of-the-month-effect-backtest?ref=gh-study-turn-of-the-month-effect-backtest) |
+| [Turtle 20/10 breakout on USO](studies/turtle-20-10-breakout-uso) | USO 1D | $172,219 (+172.2%) | -67.8% | 306 | $191,707 (56.5%) | [Study](https://sidechair.trading/backtests/turtle-20-10-breakout-uso?ref=gh-study-turtle-20-10-breakout-uso) |
+| [Turtle 55/20 breakout on GLD](studies/turtle-55-20-breakout-gld) | GLD 1D | $42,443 (+42.4%) | +427.0% | 173 | $33,604 (29.9%) | [Study](https://sidechair.trading/backtests/turtle-55-20-breakout-gld?ref=gh-study-turtle-55-20-breakout-gld) |
+| [VWAP Reversion Backtest on NQ](studies/vwap-reversion-nq-backtest) | NQ 15m | -32.1% | -10.0% | 70 | 39.2% | [Study](https://sidechair.trading/vwap-reversion-nq-backtest?ref=gh-study-vwap-reversion-nq-backtest) |
+| [VWAP reversion on SPY](studies/vwap-reversion-spy) | SPY 15m | -$58,363 (-58.4%) | +45.8% | 1420 | $58,920 (58.6%) | [Study](https://sidechair.trading/backtests/vwap-reversion-spy?ref=gh-study-vwap-reversion-spy) |
 
 ## Twelve named strategies
 

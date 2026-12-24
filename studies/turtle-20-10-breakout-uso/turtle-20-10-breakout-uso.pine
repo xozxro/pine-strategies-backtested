@@ -1,0 +1,14 @@
+//@version=6
+strategy("Turtle 20/10, USO", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+hh = ta.highest(high, 20)[1]
+ll = ta.lowest(low, 20)[1]
+exitL = ta.lowest(low, 10)[1]
+exitS = ta.highest(high, 10)[1]
+if strategy.position_size <= 0
+    strategy.entry("Long", strategy.long, stop = hh)
+if strategy.position_size >= 0
+    strategy.entry("Short", strategy.short, stop = ll)
+if strategy.position_size > 0
+    strategy.exit("Exit long", "Long", stop = exitL)
+if strategy.position_size < 0
+    strategy.exit("Exit short", "Short", stop = exitS)

@@ -1,0 +1,27 @@
+//@version=6
+strategy("30-minute ORB, SPY", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1, process_orders_on_close = true)
+var float orHigh = na
+var float orLow = na
+var bool traded = false
+minsIn = (hour - 9) * 60 + minute - 30
+if session.isfirstbar
+    orHigh := high
+    orLow := low
+    traded := false
+else if minsIn < 30
+    orHigh := math.max(orHigh, high)
+    orLow := math.min(orLow, low)
+lastBar = hour == 15 and minute >= 55
+canTrade = minsIn >= 30 and not lastBar and not traded and strategy.position_size == 0
+if canTrade and close > orHigh
+    strategy.entry("Long", strategy.long)
+    traded := true
+if canTrade and close < orLow
+    strategy.entry("Short", strategy.short)
+    traded := true
+if strategy.position_size > 0
+    strategy.exit("Stop long", "Long", stop = orLow)
+if strategy.position_size < 0
+    strategy.exit("Stop short", "Short", stop = orHigh)
+if lastBar
+    strategy.close_all()

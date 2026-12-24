@@ -1,0 +1,7 @@
+//@version=6
+strategy("RSI(14) 30/70, JPM", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+r = ta.rsi(close, 14)
+if ta.crossunder(r, 30)
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0 and ta.crossover(r, 70)
+    strategy.close("Long")

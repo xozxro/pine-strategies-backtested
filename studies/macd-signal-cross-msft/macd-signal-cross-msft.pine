@@ -1,0 +1,7 @@
+//@version=6
+strategy("MACD cross, MSFT", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+[macdLine, signal, hist] = ta.macd(close, 12, 26, 9)
+if ta.crossover(macdLine, signal)
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0 and ta.crossunder(macdLine, signal)
+    strategy.close("Long")

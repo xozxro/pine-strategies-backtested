@@ -1,0 +1,18 @@
+//@version=6
+strategy("Buy the dip, losing streak", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, margin_long = 50, margin_short = 50, commission_type = strategy.commission.percent, commission_value = 0.01, slippage = 1)
+
+streakLen = input.int(3, "Down closes in a row", minval = 1)
+maxHold   = input.int(5, "Most bars to hold", minval = 1)
+trendLen  = input.int(0, "Trend SMA length, 0 for none", minval = 0)
+
+var int streak = 0
+streak := close < close[1] ? streak + 1 : 0
+var int held = 0
+held := strategy.position_size > 0 ? held + 1 : 0
+
+trendOk = trendLen == 0 or close > ta.sma(close, trendLen)
+
+if streak >= streakLen and trendOk and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0 and (close > close[1] or held >= maxHold)
+    strategy.close("Long")

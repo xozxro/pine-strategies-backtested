@@ -1,0 +1,23 @@
+//@version=6
+strategy("Turn of the month", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, margin_long = 50, margin_short = 50, commission_type = strategy.commission.percent, commission_value = 0.01, slippage = 1)
+
+daysBefore = input.int(1, "Sessions held before the month ends", minval = 1, maxval = 5)
+daysAfter  = input.int(3, "Sessions held after the month starts", minval = 1, maxval = 5)
+
+// Weekdays still to come this month after today. A market holiday on a weekday counts as a session here.
+daysInMonth = dayofmonth(timestamp(year, month + 1, 1, 12, 0) - 86400000)
+int weekdaysLeft = 0
+for d = dayofmonth + 1 to daysInMonth
+    dow = dayofweek(timestamp(year, month, d, 12, 0))
+    if dow != dayofweek.saturday and dow != dayofweek.sunday
+        weekdaysLeft += 1
+
+var int sessionOfMonth = 0
+sessionOfMonth := month != month[1] ? 1 : sessionOfMonth + 1
+
+var int entryMonth = na
+if weekdaysLeft == daysBefore and strategy.position_size == 0
+    entryMonth := month
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0 and month != entryMonth and sessionOfMonth >= daysAfter
+    strategy.close("Long")

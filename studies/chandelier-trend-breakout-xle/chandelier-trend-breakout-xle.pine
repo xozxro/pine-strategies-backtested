@@ -1,0 +1,8 @@
+//@version=6
+strategy("Chandelier breakout, XLE", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+breakout = ta.highest(high, 50)[1]
+chandelier = ta.highest(high, 22) - 3 * ta.atr(22)
+if close > breakout and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0 and close < chandelier
+    strategy.close("Long")

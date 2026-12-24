@@ -1,0 +1,43 @@
+//@version=6
+strategy("London breakout, EURUSD", overlay = true, initial_capital = 10000, default_qty_type = strategy.fixed, default_qty_value = 10000, margin_long = 5, margin_short = 5, slippage = 10)
+
+targetR = input.float(1.0, "Target, in Asian ranges", minval = 0.5, step = 0.5)
+endHour = input.int(16, "Close open trades at (London hour)", minval = 9, maxval = 20)
+
+newDay = dayofmonth != dayofmonth[1]
+var float asHi = na
+var float asLo = na
+var bool done = false
+if newDay
+    asHi := na
+    asLo := na
+    done := false
+
+// Asian range: the London-time hours 0 to 7. Orders rest from the 07:00 bar's close until 11:00.
+if hour < 7
+    asHi := na(asHi) ? high : math.max(asHi, high)
+    asLo := na(asLo) ? low : math.min(asLo, low)
+if hour == 7
+    asHi := math.max(asHi, high)
+    asLo := math.min(asLo, low)
+
+rng      = asHi - asLo
+canTrade = hour >= 7 and hour < 11 and dayofweek >= dayofweek.monday and dayofweek <= dayofweek.friday and not na(rng) and rng > 0
+
+if canTrade and not done and strategy.position_size == 0
+    strategy.entry("Long", strategy.long, stop = asHi)
+    strategy.entry("Short", strategy.short, stop = asLo)
+if strategy.position_size != 0
+    done := true
+if strategy.position_size > 0
+    strategy.cancel("Short")
+    strategy.exit("Exit long", "Long", stop = asLo, limit = asHi + targetR * rng)
+if strategy.position_size < 0
+    strategy.cancel("Long")
+    strategy.exit("Exit short", "Short", stop = asHi, limit = asLo - targetR * rng)
+if hour >= endHour
+    strategy.cancel_all()
+    strategy.close_all()
+
+plot(hour >= 8 and hour < endHour ? asHi : na, "Asian high", color = color.green, style = plot.style_linebr)
+plot(hour >= 8 and hour < endHour ? asLo : na, "Asian low", color = color.red, style = plot.style_linebr)

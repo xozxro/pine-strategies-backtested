@@ -1,0 +1,7 @@
+//@version=6
+strategy("Sell in May, SPY", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+inWinter = month >= 11 or month <= 4
+if inWinter and not inWinter[1]
+    strategy.entry("Long", strategy.long)
+if not inWinter and strategy.position_size > 0
+    strategy.close("Long")
