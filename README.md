@@ -3,7 +3,7 @@
 Pine Script v6 trading strategies with their source and tested numbers, plus five indicators that keep score.
 Twelve named setups on daily bars, and ten classic rules on SPY. Run any of them in your browser.
 
-**Jump to:** [12 named strategies](#twelve-named-strategies) · [strategy results](#the-strategies) · [Pine Script indicators](#the-indicators) · [how to use a script](#use-a-script) · [method and limits](#method-and-limits)
+**Jump to:** [12 named strategies](#twelve-named-strategies) · [strategy results](#the-strategies) · [Pine Script indicators](#the-indicators) · [how to use a script](#use-a-script) · [results as CSV](#download-the-results) · [method and limits](#method-and-limits)
 
 ## Backtest Pine Script on long history
 
@@ -113,6 +113,12 @@ Each indicator has a `.md` file next to it with how it works, how to use it and 
 
 The scripts use standard Pine v6 (`strategy()`, `ta.*`, `input.*`), so they paste into TradingView as well. Results on another engine can differ by a few trades because fills and rounding differ.
 
+## Download the results
+
+53 backtests from sidechair.trading in one CSV: [data/sidechair-backtest-results.csv](data/sidechair-backtest-results.csv).
+Each row has the rules, window, trades, win rate, profit factor and drawdown.
+It's free to reuse under CC BY 4.0. [Columns, method and how to cite](data/README.md).
+
 ## Method and limits
 
 - Hypothetical results on past data. Past results don't predict future ones. This is education, not advice.
@@ -122,7 +128,7 @@ The scripts use standard Pine v6 (`strategy()`, `ta.*`, `input.*`), so they past
 
 ## Licence
 
-The strategies are MIT licensed (see [LICENSE](LICENSE)). The indicators carry the Mozilla Public License 2.0 header in each file and stay under that licence.
+The strategies are MIT licensed (see [LICENSE](LICENSE)). The indicators carry the Mozilla Public License 2.0 header in each file and stay under that licence. The data in [data/](data/) is CC BY 4.0.
 
 Built and measured with [Sidechair](https://sidechair.trading/?ref=gh-strategies), a Pine Script editor and backtesting platform that runs in the browser.
 
