@@ -1,0 +1,19 @@
+//@version=6
+strategy("RSI(2) pullback", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, margin_long = 50, margin_short = 50, commission_type = strategy.commission.percent, commission_value = 0.01, slippage = 1)
+
+rsiLen   = input.int(2, "RSI length", minval = 2)
+buyBelow = input.float(10, "Buy when RSI is below", minval = 1, maxval = 50)
+trendLen = input.int(200, "Trend SMA length, 0 for none", minval = 0)
+exitLen  = input.int(5, "Exit SMA length", minval = 2)
+
+rsi    = ta.rsi(close, rsiLen)
+trend  = ta.sma(close, math.max(trendLen, 2))
+exitMa = ta.sma(close, exitLen)
+
+if (trendLen == 0 or close > trend) and rsi < buyBelow
+    strategy.entry("Long", strategy.long)
+if close > exitMa
+    strategy.close("Long")
+
+plot(trendLen > 0 ? trend : na, "Trend SMA", color = color.orange)
+plot(exitMa, "Exit SMA", color = color.teal)
