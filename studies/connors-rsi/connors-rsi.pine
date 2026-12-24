@@ -1,0 +1,13 @@
+//@version=6
+strategy("Connors RSI pullback", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+// Long only. In an uptrend (close over the 200-day average), buy when Connors RSI drops below 10.
+// Sell when the close is back above its 5-day average.
+streak = 0.0
+streak := close > close[1] ? (streak[1] > 0 ? streak[1] + 1 : 1) : close < close[1] ? (streak[1] < 0 ? streak[1] - 1 : -1) : 0
+crsi = (ta.rsi(close, 3) + ta.rsi(streak, 2) + ta.percentrank(ta.roc(close, 1), 100)) / 3
+trend = ta.sma(close, 200)
+exitMa = ta.sma(close, 5)
+if close > trend and crsi < 10
+    strategy.entry("Long", strategy.long)
+if close > exitMa
+    strategy.close("Long")

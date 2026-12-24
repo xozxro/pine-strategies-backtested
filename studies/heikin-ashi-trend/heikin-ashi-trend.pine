@@ -1,0 +1,11 @@
+//@version=6
+strategy("Heikin Ashi color change", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+// Long only. Buy when the Heikin Ashi candle turns green after a red one, sell when it turns red.
+haClose = (open + high + low + close) / 4
+var float haOpen = na
+haOpen := na(haOpen[1]) ? (open + close) / 2 : (haOpen[1] + haClose[1]) / 2
+green = haClose > haOpen
+if green and not green[1]
+    strategy.entry("Long", strategy.long)
+if not green and green[1]
+    strategy.close("Long")

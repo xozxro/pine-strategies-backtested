@@ -1,0 +1,10 @@
+//@version=6
+strategy("Williams %R reversal", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+// Long only. In an uptrend (close over the 200-day average), buy when Williams %R (14) drops below -90.
+// Sell when it rises above -30.
+wr = ta.wpr(14)
+trend = ta.sma(close, 200)
+if close > trend and wr < -90
+    strategy.entry("Long", strategy.long)
+if wr > -30
+    strategy.close("Long")

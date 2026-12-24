@@ -1,0 +1,11 @@
+//@version=6
+strategy("20/50 EMA cross", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+// Long only. Buy when the 20 EMA crosses above the 50 EMA, sell when it crosses back below.
+fast = ta.ema(close, 20)
+slow = ta.ema(close, 50)
+plot(fast, color = color.green)
+plot(slow, color = color.red)
+if ta.crossover(fast, slow)
+    strategy.entry("Long", strategy.long)
+if ta.crossunder(fast, slow)
+    strategy.close("Long")

@@ -1,0 +1,8 @@
+//@version=6
+strategy("ADX and DI trend", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+// Long only. Buy when +DI crosses over -DI while ADX (14) is over 20. Sell when +DI crosses back under -DI.
+[diPlus, diMinus, adx] = ta.dmi(14, 14)
+if ta.crossover(diPlus, diMinus) and adx > 20
+    strategy.entry("Long", strategy.long)
+if ta.crossunder(diPlus, diMinus)
+    strategy.close("Long")

@@ -1,0 +1,9 @@
+//@version=6
+strategy("Stochastic 20/80 cross", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+// Long only. Buy when %K crosses up through %D while both are under 20. Sell when %K crosses down through %D above 80.
+k = ta.sma(ta.stoch(close, high, low, 14), 3)
+d = ta.sma(k, 3)
+if ta.crossover(k, d) and k < 20
+    strategy.entry("Long", strategy.long)
+if ta.crossunder(k, d) and k > 80
+    strategy.close("Long")

@@ -1,0 +1,10 @@
+//@version=6
+strategy("Keltner channel breakout", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+// Long only. Buy on a close above the upper Keltner band (20 EMA, 2 x ATR 10). Sell on a close below the middle line.
+[mid, upper, lower] = ta.kc(close, 20, 2)
+plot(mid, color = color.gray)
+plot(upper, color = color.green)
+if close > upper
+    strategy.entry("Long", strategy.long)
+if close < mid
+    strategy.close("Long")

@@ -1,0 +1,9 @@
+//@version=6
+strategy("Parabolic SAR flip", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+// Long only. Buy when the Parabolic SAR (0.02, 0.02, 0.2) drops under price, sell when it jumps above.
+sar = ta.sar(0.02, 0.02, 0.2)
+plot(sar, style = plot.style_circles, color = close > sar ? color.green : color.red)
+if close > sar
+    strategy.entry("Long", strategy.long)
+if close < sar
+    strategy.close("Long")

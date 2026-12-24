@@ -1,0 +1,9 @@
+//@version=6
+strategy("10-month moving average", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+// Long only. The classic monthly timing rule on daily bars: hold while the close is above its 210-day average, otherwise sit in cash.
+ma = ta.sma(close, 210)
+plot(ma, color = color.orange)
+if close > ma
+    strategy.entry("Long", strategy.long)
+if close < ma
+    strategy.close("Long")

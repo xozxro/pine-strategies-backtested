@@ -91,6 +91,27 @@ No TradingView plan needed to backtest these: the [free Pine Script editor in yo
 | [VWAP Reversion Backtest on NQ](studies/vwap-reversion-nq-backtest) | NQ 15m | -32.1% | -10.0% | 70 | 39.2% | [Study](https://sidechair.trading/vwap-reversion-nq-backtest?ref=gh-study-vwap-reversion-nq-backtest) |
 | [VWAP reversion on SPY](studies/vwap-reversion-spy) | SPY 15m | -$58,363 (-58.4%) | +45.8% | 1420 | $58,920 (58.6%) | [Study](https://sidechair.trading/backtests/vwap-reversion-spy?ref=gh-study-vwap-reversion-spy) |
 
+## 12 more daily-bar strategies
+
+Classic indicator rules, each written by us and tested the same way: daily bars, Dec 27, 2016 to Dec 24, 2026, $10,000 account, 0.05% commission and 2 ticks of slippage on every fill. Every folder has the Pine v6 source and a link that runs it with no account.
+
+| Strategy | Market | Return | Buy and hold | Trades | Win rate | Profit factor | Max drawdown |
+|---|---|---|---|---|---|---|---|
+| [Supertrend flip on SPY](studies/supertrend) | SPY 1D | +76.9% | +227.2% | 47 | 44.68% | 1.921 | 14.97% |
+| [Ichimoku cloud trend on QQQ](studies/ichimoku-cloud) | QQQ 1D | +129.7% | +466.8% | 105 | 43.81% | 1.811 | 21.39% |
+| [Connors RSI pullback on SPY](studies/connors-rsi) | SPY 1D | +14.0% | +227.2% | 27* | 70.37% | 2.274 | 12.15% |
+| [Williams %R reversal on SPY](studies/williams-r) | SPY 1D | +17.4% | +227.2% | 42 | 71.43% | 1.454 | 32.51% |
+| [Stochastic 20/80 cross on SPY](studies/stochastic-20-80) | SPY 1D | +49.2% | +227.3% | 25* | 72.00% | 2.588 | 26.13% |
+| [Keltner channel breakout on QQQ](studies/keltner-breakout) | QQQ 1D | +65.3% | +466.9% | 47 | 53.19% | 2.038 | 10.48% |
+| [Parabolic SAR flip on SPY](studies/parabolic-sar) | SPY 1D | +77.9% | +227.3% | 132 | 46.97% | 1.406 | 23.91% |
+| [ADX and DI trend on SPY](studies/adx-di-trend) | SPY 1D | +35.8% | +227.3% | 41 | 43.90% | 2.314 | 8.87% |
+| [10-month moving average on SPY](studies/ten-month-sma) | SPY 1D | +93.8% | +227.3% | 31 | 29.03% | 3.367 | 16.89% |
+| [Heikin Ashi color change on SPY](studies/heikin-ashi-trend) | SPY 1D | +12.8% | +227.3% | 347 | 41.50% | 1.039 | 30.11% |
+| [CCI 100 trend on QQQ](studies/cci-100) | QQQ 1D | +137.5% | +467.1% | 78 | 42.31% | 2.081 | 15.58% |
+| [20/50 EMA cross on SPY](studies/ema-20-50) | SPY 1D | +78.8% | +227.4% | 17* | 52.94% | 3.609 | 20.02% |
+
+Read Dec 24, 16:14 UTC, with that day's bar still open. Return counts any open trade. * The tester flags fewer than 30 trades as too few to trust.
+
 ## Twelve named strategies
 
 Well-known setups, each in our own daily-bar version, losers included.
