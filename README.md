@@ -35,7 +35,7 @@ Then check net profit against buy and hold.
 
 On daily bars to Dec 23, 2026, four of the twelve made money.
 One beat buy and hold: the 1 percent candle rule on BTC.
-It made +56.4% against +40.2% for holding.
+It made +56.4% against +40.2% for holding, with a 56.7% max drawdown.
 The 9/21 EMA cross made +107.2% on SPY.
 Holding SPY made +224.1%.
 The worst, the 5 EMA alert candle short, lost 55.5%.
@@ -330,7 +330,7 @@ Here the tutor works out what a stopped-out ES contract costs.
 - Hypothetical results on past data. Past results don't predict future ones. This is education, not advice.
 - One market, one decade, daily bars. A different market or window will give different numbers.
 - Entries and exits fill on bar data, with a fixed cost model. Real fills will differ.
-- Results are reproducible: open a script with its "Run it" link and the same table appears.
+- Results are reproducible: open a script with its "Run it" link and the table reruns on current data.
 - The tester's max drawdown runs from the closed-trade peak.
   Open profit given back isn't counted.
 
