@@ -1,0 +1,18 @@
+//@version=6
+strategy("Santa Claus rally, SPY", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1, process_orders_on_close = true)
+// December sessions still to come after today, leaving out the Christmas market holiday
+int left = 0
+if month == 12 and dayofmonth < 31
+    xmas = dayofweek(timestamp(year, 12, 25, 12, 0))
+    holiday = xmas == dayofweek.saturday ? 24 : xmas == dayofweek.sunday ? 26 : 25
+    for d = dayofmonth + 1 to 31
+        dow = dayofweek(timestamp(year, 12, d, 12, 0))
+        if dow != dayofweek.saturday and dow != dayofweek.sunday and d != holiday
+            left += 1
+var int janSession = 0
+janSession := month == 1 ? (month != month[1] ? 1 : janSession + 1) : 0
+// Buy the close before the last five sessions of December; sell the close of January's second session
+if month == 12 and left == 5
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0 and janSession == 2
+    strategy.close("Long")

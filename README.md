@@ -61,7 +61,7 @@ Pick a style. Each name opens its script.
 
 **Breakout:** [Turtle 20/10](strategies/09-turtle-20-10.pine) · [52-week high](strategies/10-52-week-high.pine) · [Bollinger breakout](named/bb-breakout) · [Weekly opening range](named/gold-orb) · [Turtle daily setup](named/turtle) · [Bollinger squeeze](studies/bollinger-squeeze-breakout-qqq) · [Chandelier exit](studies/chandelier-trend-breakout-xle) · [Keltner channel](studies/keltner-breakout) · [London breakout](studies/london-breakout-eurusd-backtest) · [NR7](studies/nr7-breakout-qqq) · [Opening range on ES](studies/opening-range-breakout-es-backtest) · [Opening range on SPY](studies/opening-range-breakout-spy) · [Turtle on USO](studies/turtle-20-10-breakout-uso) · [Turtle 55/20 on GLD](studies/turtle-55-20-breakout-gld)
 
-**Calendar:** [First candle of the week](named/orb-candle) · [Sell in May](studies/sell-in-may-halloween-spy) · [Turn of the month](studies/turn-of-the-month-effect-backtest) · [Turnaround Tuesday](studies/turnaround-tuesday)
+**Calendar:** [First candle of the week](named/orb-candle) · [Sell in May](studies/sell-in-may-halloween-spy) · [Turn of the month](studies/turn-of-the-month-effect-backtest) · [Turnaround Tuesday](studies/turnaround-tuesday) · [Santa Claus rally](studies/santa-claus-rally-spy-qqq-iwm) · [Skip the weekend](studies/skip-the-weekend-spy-qqq-iwm)
 
 **Volume and VWAP:** [EMA and VWAP cross](named/ema-vwap) · [20-day VWAP trend](named/vwap-trend) · [On-balance volume](studies/obv-trend) · [VWAP reversion on NQ](studies/vwap-reversion-nq-backtest) · [VWAP reversion on SPY](studies/vwap-reversion-spy)
 
