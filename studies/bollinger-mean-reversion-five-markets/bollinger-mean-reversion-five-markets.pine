@@ -1,0 +1,9 @@
+//@version=6
+strategy("Bollinger reversion, SPY", overlay = true, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 1)
+mid = ta.sma(close, 20)
+dev = 2 * ta.stdev(close, 20)
+lower = mid - dev
+if close < lower and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0 and close > mid
+    strategy.close("Long")
