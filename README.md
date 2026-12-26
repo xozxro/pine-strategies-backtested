@@ -134,33 +134,33 @@ Read Dec 24, 16:14 UTC, with that day's bar still open. Return counts any open t
 Five new rules, each run on SPY, QQQ, IWM, GLD and BTC.
 All 25 results are here, losers included.
 
-| Strategy | Market | Return | Buy and hold | Trades | Win rate | Profit factor | Max drawdown | Run |
-|---|---|---|---|---|---|---|---|---|
-| [IBS reversal](studies/ibs-reversal) | SPY | +47.2% | +226.7% | 302 | 55.30% | 1.284 | 26.94% | [Run it][five-ibs-reversal-spy] |
-| [IBS reversal](studies/ibs-reversal) | QQQ | +178.2% | +462.4% | 347 | 52.74% | 1.510 | 19.28% | [Run it][five-ibs-reversal-qqq] |
-| [IBS reversal](studies/ibs-reversal) | IWM | +49.1% | +95.8% | 345 | 48.41% | 1.153 | 27.72% | [Run it][five-ibs-reversal-iwm] |
-| [IBS reversal](studies/ibs-reversal) | GLD | +69.1% | +206.7% | 290 | 49.66% | 1.318 | 20.58% | [Run it][five-ibs-reversal-gld] |
-| [IBS reversal](studies/ibs-reversal) | BTC | +77.4% | +41.7% | 216 | 53.24% | 1.136 | 54.21% | [Run it][five-ibs-reversal-btc] |
-| [Turnaround Tuesday](studies/turnaround-tuesday) | SPY | +37.7% | +226.7% | 187 | 66.31% | 1.467 | 21.16% | [Run it][five-turnaround-tuesday-spy] |
-| [Turnaround Tuesday](studies/turnaround-tuesday) | QQQ | +122.1% | +462.4% | 196 | 59.18% | 1.916 | 12.47% | [Run it][five-turnaround-tuesday-qqq] |
-| [Turnaround Tuesday](studies/turnaround-tuesday) | IWM | +13.6% | +95.8% | 201 | 57.21% | 1.087 | 39.56% | [Run it][five-turnaround-tuesday-iwm] |
-| [Turnaround Tuesday](studies/turnaround-tuesday) | GLD | −3.5% | +206.7% | 226 | 48.67% | 0.959 | 19.07% | [Run it][five-turnaround-tuesday-gld] |
-| [Turnaround Tuesday](studies/turnaround-tuesday) | BTC | +107.2% | +41.5% | 161 | 55.28% | 1.300 | 36.38% | [Run it][five-turnaround-tuesday-btc] |
-| [12-month momentum](studies/momentum-12-month) | SPY | +87.5% | +226.7% | 3* | 33.33% | 1.439 | 28.10% | [Run it][five-momentum-12-month-spy] |
-| [12-month momentum](studies/momentum-12-month) | QQQ | +186.4% | +462.4% | 5* | 40.00% | 8.634 | 11.17% | [Run it][five-momentum-12-month-qqq] |
-| [12-month momentum](studies/momentum-12-month) | IWM | −7.5% | +95.8% | 10* | 30.00% | 0.398 | 30.65% | [Run it][five-momentum-12-month-iwm] |
-| [12-month momentum](studies/momentum-12-month) | GLD | +139.8% | +206.7% | 6* | 50.00% | 13.446 | 10.95% | [Run it][five-momentum-12-month-gld] |
-| [12-month momentum](studies/momentum-12-month) | BTC | +130.5% | +41.3% | 5* | 20.00% | 2.463 | 31.30% | [Run it][five-momentum-12-month-btc] |
-| [Aroon 25 cross](studies/aroon-25-cross) | SPY | +109.5% | +226.7% | 37 | 56.76% | 3.279 | 13.09% | [Run it][five-aroon-25-cross-spy] |
-| [Aroon 25 cross](studies/aroon-25-cross) | QQQ | +194.4% | +462.4% | 41 | 48.78% | 2.598 | 18.02% | [Run it][five-aroon-25-cross-qqq] |
-| [Aroon 25 cross](studies/aroon-25-cross) | IWM | +85.2% | +95.8% | 56 | 39.29% | 1.765 | 22.68% | [Run it][five-aroon-25-cross-iwm] |
-| [Aroon 25 cross](studies/aroon-25-cross) | GLD | +87.3% | +206.7% | 56 | 44.64% | 2.039 | 15.40% | [Run it][five-aroon-25-cross-gld] |
-| [Aroon 25 cross](studies/aroon-25-cross) | BTC | +94.7% | +41.2% | 46 | 30.43% | 1.412 | 37.06% | [Run it][five-aroon-25-cross-btc] |
-| [On-balance volume trend](studies/obv-trend) | SPY | +52.0% | +226.7% | 202 | 39.11% | 1.329 | 26.53% | [Run it][five-obv-trend-spy] |
-| [On-balance volume trend](studies/obv-trend) | QQQ | +174.2% | +462.4% | 215 | 36.74% | 1.588 | 19.72% | [Run it][five-obv-trend-qqq] |
-| [On-balance volume trend](studies/obv-trend) | IWM | −2.3% | +95.8% | 257 | 31.13% | 0.989 | 47.14% | [Run it][five-obv-trend-iwm] |
-| [On-balance volume trend](studies/obv-trend) | GLD | +29.6% | +206.7% | 225 | 30.67% | 1.196 | 32.80% | [Run it][five-obv-trend-gld] |
-| [On-balance volume trend](studies/obv-trend) | BTC | +47.8% | +41.5% | 189 | 17.46% | 1.155 | 44.60% | [Run it][five-obv-trend-btc] |
+| Strategy | Market | Return | Buy and hold | Trades | Win rate | Profit factor | Tester drawdown | Worst fall, daily closes | Run |
+|---|---|---|---|---|---|---|---|---|---|
+| [IBS reversal](studies/ibs-reversal) | SPY | +47.2% | +226.7% | 302 | 55.30% | 1.284 | 26.94% | 24.50% | [Run it][five-ibs-reversal-spy] |
+| [IBS reversal](studies/ibs-reversal) | QQQ | +178.2% | +462.4% | 347 | 52.74% | 1.510 | 19.28% | 17.93% | [Run it][five-ibs-reversal-qqq] |
+| [IBS reversal](studies/ibs-reversal) | IWM | +49.1% | +95.8% | 345 | 48.41% | 1.153 | 27.72% | 26.34% | [Run it][five-ibs-reversal-iwm] |
+| [IBS reversal](studies/ibs-reversal) | GLD | +69.1% | +206.7% | 290 | 49.66% | 1.318 | 20.58% | 19.33% | [Run it][five-ibs-reversal-gld] |
+| [IBS reversal](studies/ibs-reversal) | BTC | +77.4% | +41.7% | 216 | 53.24% | 1.136 | 54.21% | 53.11% | [Run it][five-ibs-reversal-btc] |
+| [Turnaround Tuesday](studies/turnaround-tuesday) | SPY | +37.7% | +226.7% | 187 | 66.31% | 1.467 | 21.16% | 19.08% | [Run it][five-turnaround-tuesday-spy] |
+| [Turnaround Tuesday](studies/turnaround-tuesday) | QQQ | +122.1% | +462.4% | 196 | 59.18% | 1.916 | 12.47% | 12.66% | [Run it][five-turnaround-tuesday-qqq] |
+| [Turnaround Tuesday](studies/turnaround-tuesday) | IWM | +13.6% | +95.8% | 201 | 57.21% | 1.087 | 39.56% | 35.36% | [Run it][five-turnaround-tuesday-iwm] |
+| [Turnaround Tuesday](studies/turnaround-tuesday) | GLD | −3.5% | +206.7% | 226 | 48.67% | 0.959 | 19.07% | 19.01% | [Run it][five-turnaround-tuesday-gld] |
+| [Turnaround Tuesday](studies/turnaround-tuesday) | BTC | +107.2% | +41.5% | 161 | 55.28% | 1.300 | 36.38% | 32.92% | [Run it][five-turnaround-tuesday-btc] |
+| [12-month momentum](studies/momentum-12-month) | SPY | +87.5% | +226.7% | 3* | 33.33% | 1.439 | 28.10% | 33.70% | [Run it][five-momentum-12-month-spy] |
+| [12-month momentum](studies/momentum-12-month) | QQQ | +186.4% | +462.4% | 5* | 40.00% | 8.634 | 11.17% | 28.42% | [Run it][five-momentum-12-month-qqq] |
+| [12-month momentum](studies/momentum-12-month) | IWM | −7.5% | +95.8% | 10* | 30.00% | 0.398 | 30.65% | 37.57% | [Run it][five-momentum-12-month-iwm] |
+| [12-month momentum](studies/momentum-12-month) | GLD | +139.8% | +206.7% | 6* | 50.00% | 13.446 | 10.95% | 28.21% | [Run it][five-momentum-12-month-gld] |
+| [12-month momentum](studies/momentum-12-month) | BTC | +130.5% | +41.3% | 5* | 20.00% | 2.463 | 31.30% | 48.01% | [Run it][five-momentum-12-month-btc] |
+| [Aroon 25 cross](studies/aroon-25-cross) | SPY | +109.5% | +226.7% | 37 | 56.76% | 3.279 | 13.09% | 16.15% | [Run it][five-aroon-25-cross-spy] |
+| [Aroon 25 cross](studies/aroon-25-cross) | QQQ | +194.4% | +462.4% | 41 | 48.78% | 2.598 | 18.02% | 21.86% | [Run it][five-aroon-25-cross-qqq] |
+| [Aroon 25 cross](studies/aroon-25-cross) | IWM | +85.2% | +95.8% | 56 | 39.29% | 1.765 | 22.68% | 22.90% | [Run it][five-aroon-25-cross-iwm] |
+| [Aroon 25 cross](studies/aroon-25-cross) | GLD | +87.3% | +206.7% | 56 | 44.64% | 2.039 | 15.40% | 19.42% | [Run it][five-aroon-25-cross-gld] |
+| [Aroon 25 cross](studies/aroon-25-cross) | BTC | +94.7% | +41.2% | 46 | 30.43% | 1.412 | 37.06% | 45.19% | [Run it][five-aroon-25-cross-btc] |
+| [On-balance volume trend](studies/obv-trend) | SPY | +52.0% | +226.7% | 202 | 39.11% | 1.329 | 26.53% | 27.80% | [Run it][five-obv-trend-spy] |
+| [On-balance volume trend](studies/obv-trend) | QQQ | +174.2% | +462.4% | 215 | 36.74% | 1.588 | 19.72% | 20.65% | [Run it][five-obv-trend-qqq] |
+| [On-balance volume trend](studies/obv-trend) | IWM | −2.3% | +95.8% | 257 | 31.13% | 0.989 | 47.14% | 47.60% | [Run it][five-obv-trend-iwm] |
+| [On-balance volume trend](studies/obv-trend) | GLD | +29.6% | +206.7% | 225 | 30.67% | 1.196 | 32.80% | 36.37% | [Run it][five-obv-trend-gld] |
+| [On-balance volume trend](studies/obv-trend) | BTC | +47.8% | +41.5% | 189 | 17.46% | 1.155 | 44.60% | 50.52% | [Run it][five-obv-trend-btc] |
 
 **5 of 25 beat buy and hold.**
 All of them are on BTC.
@@ -171,8 +171,12 @@ BTC: daily bars, Jul 5, 2021 to Dec 26, 2026.
 Read Dec 26, 01:05 to 01:33 UTC.
 BTC's last bar was still open. Stock and GLD bars had closed.
 $10,000 account, 0.05% commission and 2 ticks of slippage per fill.
+Tester drawdown runs from the closed-trade peak.
+Worst fall marks open positions daily.
 Return counts any open trade.
-Trades include margin-call partial closes, as the tester lists them.
+Trades, win rate and profit factor count closed trades only.
+The tester counts margin-call trims as trades, which lowers the win rate.
+BTC trades every day, so 252 bars is about eight months there.
 \* The tester flags fewer than 30 trades as too few to trust.
 
 Hypothetical results. Past results don't predict future ones.
@@ -238,7 +242,7 @@ Test rules: long only, 95% of equity per trade, one position at a time, $100,000
 
 Buy and hold SPY over the same window: **+207.5%**, worst fall **34.1%**.
 
-| Strategy | Type | Trades | Win rate | Net return | Worst fall | Profit factor | Run |
+| Strategy | Type | Trades | Win rate | Net return | Tester drawdown | Profit factor | Run |
 |---|---|---|---|---|---|---|---|
 | [RSI(2) pullback](strategies/01-rsi2-pullback.pine) | Mean reversion | 82 | 74% | +20.3% | 14.7% | 1.47 | [Run it][run-01] |
 | [RSI(14) oversold bounce](strategies/02-rsi14-oversold.pine) | Mean reversion | 17 | 71% | +13.1% | 28.8% | 1.3 | [Run it][run-02] |
@@ -251,7 +255,11 @@ Buy and hold SPY over the same window: **+207.5%**, worst fall **34.1%**.
 | [Turtle 20/10 breakout](strategies/09-turtle-20-10.pine) | Breakout | 51 | 49% | +77.0% | 8.1% | 2.4 | [Run it][run-09] |
 | [52-week high breakout](strategies/10-52-week-high.pine) | Breakout | 25 | 40% | +16.3% | 11.2% | 1.51 | [Run it][run-10] |
 
-How to read it: none of the ten beat buy and hold on total return over this decade. Five cut the worst fall to half or less of buy and hold's. The mean-reversion rules win 71% to 79% of their trades with small gains. The 200-day trend filter wins only 35% of its trades and still returned +88.1%. These are classic rules to study and adapt, not a recommendation.
+How to read it: none of the ten beat buy and hold on total return over this decade.
+Tester drawdown runs from the closed-trade peak.
+Don't compare it with holding's 34.1%, which is marked daily.
+Net return here counts closed trades only.
+The mean-reversion rules win 71% to 79% of their trades with small gains. The 200-day trend filter wins only 35% of its trades and still returned +88.1%. These are classic rules to study and adapt, not a recommendation.
 
 ## The indicators
 
@@ -313,6 +321,8 @@ Here the tutor works out what a stopped-out ES contract costs.
 - One market, one decade, daily bars. A different market or window will give different numbers.
 - Entries and exits fill on bar data, with a fixed cost model. Real fills will differ.
 - Results are reproducible: open a script with its "Run it" link and the same table appears.
+- The tester's max drawdown runs from the closed-trade peak.
+  Open profit given back isn't counted.
 
 ## Licence
 
