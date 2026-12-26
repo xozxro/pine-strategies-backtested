@@ -49,6 +49,8 @@ ES is E-mini S&P 500 futures. GC is COMEX gold futures.
 
 Source: [opening-range-breakout-five-markets.pine](opening-range-breakout-five-markets.pine) is the SPY script. QQQ, ES and GC run it under their own title.  
 [opening-range-breakout-five-markets-btc.pine](opening-range-breakout-five-markets-btc.pine) is the BTC script, on a UTC day.
+
+On TradingView's ES chart the script reads Chicago time, so its day starts 10:30 New York and overnight bars widen the range. Our ES test used New York time and 9:30 to 16:00 bars only.
 [All strategies](../../README.md).
 
 Past results don't predict future ones. This is education, not advice.
