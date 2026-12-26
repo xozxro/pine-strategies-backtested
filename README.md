@@ -1,8 +1,18 @@
 # pine-strategies-backtested
 
-Pine Script v6 trading strategies with their source and tested numbers, plus five indicators that keep score.
-Twelve named setups, ten SPY rules and five rules on five markets.
-Run any of them in your browser.
+Pine Script v6 strategies with their source and backtest results, losing ones included.
+Plus five indicators that keep score. Run any of them in your browser.
+
+| What's inside | Tested on | Made money | Beat buy and hold |
+|---|---|---|---|
+| [Twelve named strategies](#twelve-named-strategies) | SPY, QQQ, TQQQ, GLD, BTC on daily bars | 4 of 12 | 1 of 12 |
+| [Ten SPY rules](#the-strategies) | SPY daily bars, 2016 to 2026 | 10 of 10 | 0 of 10 |
+| [23 backtest studies](#measured-backtest-studies) | stocks, ETFs, futures and forex, 5-minute to daily bars | 18 of 23 | 3 of 23 |
+| [12 more daily-bar strategies](#12-more-daily-bar-strategies) | daily bars, 2016 to 2026 | 12 of 12 | 0 of 12 |
+| [Five rules on five markets](#five-rules-on-five-markets) | SPY, QQQ, IWM, GLD, BTC on daily bars | 22 of 25 | 5 of 25 |
+
+Hypothetical backtests on past data, with trading costs on. Test windows differ, and each table states its own.
+Past results don't predict future ones. Not advice.
 
 [![Paste a Pine Script strategy and read the Strategy Tester](media/sidechair-loop-pine-backtest.gif)](https://sidechair.trading/pine?ref=gh-readme-run)
 
