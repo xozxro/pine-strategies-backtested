@@ -55,7 +55,7 @@ print(df[df.net_return_pct > df.buy_hold_return_pct][["strategy", "net_return_pc
 | `win_rate_pct` | Share of trades that made money, in percent. |
 | `profit_factor` | Gross profit divided by gross loss. |
 | `net_return_pct` | Net profit after costs, as a percent of starting capital. |
-| `max_drawdown_pct` | Biggest fall in equity from a peak, in percent. |
+| `max_drawdown_pct` | Biggest fall from the closed-trade peak. Open profit given back isn't counted. |
 | `buy_hold_return_pct` | Return from holding the same market over the same window. |
 | `run_date` | Day the backtest ran. |
 | `source_page` | Page with the script and the full report. |
