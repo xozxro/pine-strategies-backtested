@@ -1,7 +1,8 @@
 # pine-strategies-backtested
 
 Pine Script v6 trading strategies with their source and tested numbers, plus five indicators that keep score.
-Twelve named setups on daily bars, and ten classic rules on SPY. Run any of them in your browser.
+Twelve named setups, ten SPY rules and five rules on five markets.
+Run any of them in your browser.
 
 [![Paste a Pine Script strategy and read the Strategy Tester](media/sidechair-loop-pine-backtest.gif)](https://sidechair.trading/pine?ref=gh-readme-run)
 
@@ -9,7 +10,7 @@ Paste a strategy and the Strategy Tester fills in.
 The clip runs a 9/21 EMA cross on SPY daily, to Dec 22, 2026.
 Its dates and costs differ from the script below, so it reads +105.2%.
 
-**Jump to:** [23 backtest studies](#measured-backtest-studies) · [12 named strategies](#twelve-named-strategies) · [strategy results](#the-strategies) · [Pine Script indicators](#the-indicators) · [how to use a script](#use-a-script) · [results as CSV](#download-the-results) · [method and limits](#method-and-limits)
+**Jump to:** [every strategy by type](#every-strategy-by-type) · [five rules on five markets](#five-rules-on-five-markets) · [23 backtest studies](#measured-backtest-studies) · [12 named strategies](#twelve-named-strategies) · [strategy results](#the-strategies) · [Pine Script indicators](#the-indicators) · [how to use a script](#use-a-script) · [results as CSV](#download-the-results) · [method and limits](#method-and-limits)
 
 ## Backtest Pine Script on long history
 
@@ -38,6 +39,22 @@ Read the Strategy Tester: net profit, trades, max drawdown and profit factor.
 You don't need an account or a TradingView plan.
 Then change the symbol, timeframe or inputs.
 Try [the Turtle breakout on SPY][a-turtle], or [paste your own script](https://sidechair.trading/pine?ref=gh-readme-run).
+
+## Every strategy by type
+
+Pick a style. Each name opens its script.
+
+**Trend following:** [Golden cross](strategies/05-golden-cross.pine) · [200-day trend filter](strategies/06-trend-filter-200.pine) · [9/21 EMA with stop](strategies/07-ema-9-21.pine) · [20/50 average cross](strategies/08-sma-20-50.pine) · [9/21 EMA cross](named/ema-9-21) · [200-day filter on SPY](studies/200-day-trend-filter-spy) · [ADX and DI](studies/adx-di-trend) · [Aroon 25 cross](studies/aroon-25-cross) · [20/50 EMA cross](studies/ema-20-50) · [Golden cross on SPY](studies/golden-cross-spy-backtest) · [50/200 cross on QQQ](studies/golden-cross-50-200-qqq) · [Heikin Ashi](studies/heikin-ashi-trend) · [Ichimoku cloud](studies/ichimoku-cloud) · [Parabolic SAR](studies/parabolic-sar) · [Supertrend](studies/supertrend) · [10-month average](studies/ten-month-sma)
+
+**Mean reversion:** [RSI(2) pullback](strategies/01-rsi2-pullback.pine) · [RSI(14) oversold](strategies/02-rsi14-oversold.pine) · [Double 7s](strategies/03-double-sevens.pine) · [Stretch below the 20-day](strategies/04-stretch-below-20.pine) · [5 EMA alert short](named/ema-5) · [Liquidity sweep](named/liquidity-sweep) · [25-day stretch](named/ma25-stretch) · [Bollinger reversion on IWM](studies/bollinger-band-reversion-iwm) · [Buy the dip](studies/buy-the-dip-3-day-losing-streak-backtest) · [Connors RSI](studies/connors-rsi) · [Double 7s on SPY](studies/double-seven-mean-reversion-spy) · [Gap fill](studies/gap-fill-spy-backtest) · [IBS reversal](studies/ibs-reversal) · [RSI(14) on JPM](studies/rsi-14-oversold-overbought-jpm) · [RSI(2) on SPY](studies/rsi-2-mean-reversion-spy) · [RSI(2) full study](studies/rsi-2-strategy-backtest) · [Stochastic 20/80](studies/stochastic-20-80) · [Williams %R](studies/williams-r)
+
+**Breakout:** [Turtle 20/10](strategies/09-turtle-20-10.pine) · [52-week high](strategies/10-52-week-high.pine) · [Bollinger breakout](named/bb-breakout) · [Weekly opening range](named/gold-orb) · [Turtle daily setup](named/turtle) · [Bollinger squeeze](studies/bollinger-squeeze-breakout-qqq) · [Chandelier exit](studies/chandelier-trend-breakout-xle) · [Keltner channel](studies/keltner-breakout) · [London breakout](studies/london-breakout-eurusd-backtest) · [NR7](studies/nr7-breakout-qqq) · [Opening range on ES](studies/opening-range-breakout-es-backtest) · [Opening range on SPY](studies/opening-range-breakout-spy) · [Turtle on USO](studies/turtle-20-10-breakout-uso) · [Turtle 55/20 on GLD](studies/turtle-55-20-breakout-gld)
+
+**Calendar:** [First candle of the week](named/orb-candle) · [Sell in May](studies/sell-in-may-halloween-spy) · [Turn of the month](studies/turn-of-the-month-effect-backtest) · [Turnaround Tuesday](studies/turnaround-tuesday)
+
+**Volume and VWAP:** [EMA and VWAP cross](named/ema-vwap) · [20-day VWAP trend](named/vwap-trend) · [On-balance volume](studies/obv-trend) · [VWAP reversion on NQ](studies/vwap-reversion-nq-backtest) · [VWAP reversion on SPY](studies/vwap-reversion-spy)
+
+**Momentum:** [1 percent candle](named/one-percent) · [Outside bar](named/outside-bar) · [CCI 100](studies/cci-100) · [MACD signal cross](studies/macd-signal-cross-msft) · [12-month momentum](studies/momentum-12-month)
 
 ## Where the numbers come from
 
