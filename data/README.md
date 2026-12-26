@@ -1,10 +1,10 @@
 # Backtest results, open data
 
-53 strategy backtests in one CSV, losers included.
+78 strategy backtests in one CSV, losers included.
 Each row has the rules, the market, the window and the result.
 Each row links to the page with the script and the full report.
 
-**File:** [sidechair-backtest-results.csv](sidechair-backtest-results.csv) · 53 rows · 19 columns · CC BY 4.0
+**File:** [sidechair-backtest-results.csv](sidechair-backtest-results.csv) · 78 rows · 19 columns · CC BY 4.0
 
 Browse them on the site: [all strategy backtests](https://sidechair.trading/backtests?ref=gh-data).
 
@@ -15,15 +15,16 @@ Browse them on the site: [all strategy backtests](https://sidechair.trading/back
 | `study` | 8 | Long-form studies: RSI(2), golden cross, gap fill, London breakout and four more. |
 | `backtest` | 15 | Classic rules on one market each. Ten start in January 2007. |
 | `matrix` | 30 | Six strategies on five markets: SPY, QQQ, ES, GC and BTC. |
+| `five-markets` | 25 | Five strategies on five markets: SPY, QQQ, IWM, GLD and BTC. |
 
 13 markets: SPY, QQQ, IWM, GLD, USO, XLE, MSFT, JPM, ES, NQ, GC, BTC and EURUSD.
-43 runs use daily bars. Ten are intraday.
+68 runs use daily bars. Ten are intraday.
 
 ## What the numbers say
 
-- 47 of 53 made money after costs.
-- 11 beat buy and hold on the same market and window.
-- The six losers are in the file, with the same detail.
+- 69 of 78 made money after costs.
+- 16 beat buy and hold on the same market and window.
+- The nine losers are in the file, with the same detail.
 
 ## Load it
 
@@ -40,7 +41,7 @@ print(df[df.net_return_pct > df.buy_hold_return_pct][["strategy", "net_return_pc
 | column | meaning |
 |---|---|
 | `study_id` | Short name of the run. `set` plus `study_id` is the unique key. |
-| `set` | `study`, `backtest` or `matrix`. |
+| `set` | `study`, `backtest`, `matrix` or `five-markets`. |
 | `strategy` | Strategy name and market. |
 | `rules` | Entry, exit and sizing rules in plain words. |
 | `symbol` | Market tested. |
@@ -85,14 +86,14 @@ The scripts elsewhere in this repo keep their own licences.
 
 Plain text:
 
-> Sidechair (2026). *Backtest results, open data: 53 strategy backtests* [Data set]. https://github.com/xozxro/pine-strategies-backtested/tree/main/data
+> Sidechair (2026). *Backtest results, open data: 78 strategy backtests* [Data set]. https://github.com/xozxro/pine-strategies-backtested/tree/main/data
 
 BibTeX:
 
 ```bibtex
 @misc{sidechair2026backtests,
   author       = {Sidechair},
-  title        = {Backtest results, open data: 53 strategy backtests},
+  title        = {Backtest results, open data: 78 strategy backtests},
   year         = {2026},
   howpublished = {\url{https://github.com/xozxro/pine-strategies-backtested/tree/main/data}},
   note         = {CC BY 4.0}

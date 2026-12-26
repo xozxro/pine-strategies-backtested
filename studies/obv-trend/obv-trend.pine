@@ -1,0 +1,10 @@
+//@version=6
+// Long only. On-balance volume crossing its own 20-bar EMA.
+strategy("On-balance volume trend", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+obv = ta.cum(math.sign(nz(ta.change(close))) * volume)
+sig = ta.ema(obv, 20)
+if ta.crossover(obv, sig)
+    strategy.entry("Long", strategy.long)
+if ta.crossunder(obv, sig)
+    strategy.close("Long")

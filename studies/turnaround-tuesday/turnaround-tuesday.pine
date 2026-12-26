@@ -1,0 +1,9 @@
+//@version=6
+// Long only. A down Monday buys the next open; a close above the prior high sells.
+strategy("Turnaround Tuesday", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+downMonday = dayofweek == dayofweek.monday and close < close[1]
+if strategy.position_size == 0 and downMonday
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0 and close > high[1]
+    strategy.close("Long")
